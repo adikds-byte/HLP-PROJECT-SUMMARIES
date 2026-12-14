@@ -1015,6 +1015,53 @@ html.light .ehBtn.wide{background:#dbeafe;color:#0369a1;border-color:#38bdf8}
 html.light .ehBtn.amber{color:#b45309;border-color:rgba(180,83,9,.45)}
 html.light .siteStage{border-color:rgba(14,116,144,.25);background:#f4f9fd}
 
+
+/* ===== V2.0 ENHANCEMENTS: SIMULATOR CARDS & CHATBOT VISUALS ===== */
+.v2SimCard {
+  margin-top: 12px;
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: var(--panel);
+}
+.v2SimCard h3 { margin: 0 0 8px; font-size: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.v2SimRow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
+.v2SimRow input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--teal); cursor: pointer; }
+.v2SimGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+@media(max-width:640px){ .v2SimGrid { grid-template-columns: 1fr; } }
+.v2Stat {
+  background: rgba(4,16,28,.45);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+html.light .v2Stat { background: #f4f9fd; border-color: rgba(14,116,144,.22); }
+.v2Stat span { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--mut); text-transform: uppercase; }
+.v2Stat b { font-size: 13px; color: var(--ink); }
+.v2Bar { height: 12px; border-radius: 999px; background: rgba(148,163,184,.2); overflow: hidden; border: 1px solid var(--line); margin-top: 6px; }
+.v2Fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.v2Badge {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+  letter-spacing: .04em; border: 1px solid;
+}
+.v2Badge.ok { background: rgba(16,185,129,.15); color: #34d399; border-color: rgba(16,185,129,.45); }
+.v2Badge.warn { background: rgba(245,158,11,.15); color: #f59e0b; border-color: rgba(245,158,11,.45); }
+.v2Badge.bad { background: rgba(251,113,133,.15); color: #fb7185; border-color: rgba(251,113,133,.45); }
+html.light .v2Badge.ok { color: #047857; }
+html.light .v2Badge.warn { color: #b45309; }
+html.light .v2Badge.bad { color: #be123c; }
+.v2Schem {
+  background: #030d17; border: 1px solid var(--line2); border-radius: 12px; padding: 10px; margin-top: 10px;
+}
+html.light .v2Schem { background: #f8fbff; }
+.v2Schem svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.chatSvgBox {
+  margin-top: 8px; padding: 8px; border-radius: 10px;
+  border: 1px solid var(--line2); background: rgba(4,16,28,.55);
+}
+html.light .chatSvgBox { background: #f0f7fc; border-color: rgba(14,116,144,.25); }
+.chatSvgBox svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+
 </style>
 <style id="musiccss">
 /* ================= PLAY MUSIC ================= */
@@ -1985,6 +2032,44 @@ html.light #mpGuideCard ul { color: #1e3a52 !important; }
       </div>
       <p class="lead">Status umum pekerjaan tanah pada area DAM 6A dan DAM 5 periode 04–10 Desember 2026 beserta matriks indikator operasional (Ongoing, Delay, Operational Disrupt).</p>
       <div id="body-cond"></div>
+      <div class="v2SimCard" id="v2CondExtra">
+        <h3><span>Matriks Indikator Status &amp; Penampang Skematik DAM 6A vs DAM 5</span><span class="v2Badge warn">&#916; ELEVASI: 13,65 m</span></h3>
+        <div class="twrap" style="margin-top:8px">
+          <table class="tbl">
+            <thead><tr><th>Indikator Status</th><th>Definisi Operasional &amp; Pemicu Lapangan</th><th>Tingkat Risiko</th></tr></thead>
+            <tbody>
+              <tr><td><b>Ongoing (Aktif)</b></td><td>Penghamparan Zone C, instalasi underdrainage, &amp; loading lumpur berjalan 2 shift (DS/NS).</td><td><span class="v2Badge ok">TERKENDALI</span></td></tr>
+              <tr><td><b>Delay (Potensi Tunda)</b></td><td>Sisa 258.701 m&sup3; lumpur DAM 5 &amp; 4.426 m underdrainage berpotensi menahan elevasi timbunan DAM 5.</td><td><span class="v2Badge warn">WASPADA</span></td></tr>
+              <tr><td><b>Operational Disrupt</b></td><td>Hujan konvektif menghentikan hauling (&gt;15 mm/jam) dan mewajibkan <i>scraping after rain</i>.</td><td><span class="v2Badge bad">MITIGASI TARP</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="v2Schem">
+          <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+            <line x1="48" y1="42" x2="610" y2="42" stroke="#1e3a5f" stroke-dasharray="4 4"/>
+            <text x="10" y="46" fill="#8aa6b8" font-size="10" font-family="monospace">+40m</text>
+            <line x1="48" y1="118" x2="610" y2="118" stroke="#1e3a5f" stroke-dasharray="4 4"/>
+            <text x="10" y="122" fill="#8aa6b8" font-size="10" font-family="monospace">+32m</text>
+            <line x1="48" y1="194" x2="610" y2="194" stroke="#1e3a5f" stroke-dasharray="4 4"/>
+            <text x="10" y="198" fill="#8aa6b8" font-size="10" font-family="monospace">+24m</text>
+            <line x1="48" y1="258" x2="610" y2="258" stroke="#334155"/>
+            <polygon points="75,258 115,58 295,58 335,258" fill="rgba(16,185,129,.42)" stroke="#34d399" stroke-width="2"/>
+            <rect x="112" y="49" width="186" height="9" rx="2" fill="#38bdf8"/>
+            <text x="205" y="38" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle">DAM 6A: +38,254 mdpl (Layer 80: 39,58m)</text>
+            <text x="205" y="140" fill="#ecfdf5" font-size="11" font-weight="bold" text-anchor="middle">Backfill Zone C &amp; Bund-Wall</text>
+            <path d="M335,258 L355,228 L375,258" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="355" y="220" fill="#38bdf8" font-size="9" text-anchor="middle" font-family="monospace">Catchment Breaker</text>
+            <polygon points="385,258 415,188 575,188 605,258" fill="rgba(245,158,11,.42)" stroke="#fbbf24" stroke-width="2"/>
+            <rect x="515" y="188" width="52" height="16" fill="#0284c7" opacity="0.9"/>
+            <text x="541" y="199" fill="#fff" font-size="8.5" text-anchor="middle" font-family="monospace">SUMP</text>
+            <text x="495" y="176" fill="#fbbf24" font-size="11.5" font-weight="bold" text-anchor="middle">DAM 5: +24,606 mdpl</text>
+            <text x="495" y="228" fill="#fef3c7" font-size="10.5" font-weight="bold" text-anchor="middle">Mud Cleanup 40,56% &amp; Boulder</text>
+            <line x1="312" y1="58" x2="312" y2="188" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="3 3"/>
+            <rect x="268" y="112" width="88" height="20" rx="4" fill="#4c0519" stroke="#fb7185"/>
+            <text x="312" y="125" fill="#fda4af" font-size="9.5" font-weight="bold" text-anchor="middle" font-family="monospace">&#916;H = 13,65 m</text>
+          </svg>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 03: PAD C EXTENSION DAM 6A -->
@@ -2003,6 +2088,24 @@ html.light #mpGuideCard ul { color: #1e3a52 !important; }
       </div>
       <p class="lead">Evaluasi pembersihan lumpur dan material tidak layak DAM 5 (176.556 m&sup3; dari 435.257 m&sup3; = 41%), pengeringan sump sementara (temporary sump dewatering), konstruksi underdrainage, dan timbunan Zone C.</p>
       <div id="body-dam5"></div>
+      <div class="v2SimCard" id="v2MudSim">
+        <h3><span>Simulator Akselerasi Pembersihan Lumpur DAM 5</span><span class="v2Badge bad">SISA: 258.701 m&sup3;</span></h3>
+        <p style="margin:0;font-size:12px;color:var(--ink2)">Dengan laju mingguan aktual <b>18.824 m&sup3;/minggu</b>, sisa lumpur <b>258.701 m&sup3;</b> membutuhkan waktu <b>13,7 minggu</b>. Geser slider untuk mensimulasikan dampak penambahan armada ADT:</p>
+        <div class="v2SimRow">
+          <label for="mudRateRange" style="font-size:12px"><b>Target Laju Mingguan:</b></label>
+          <input type="range" id="mudRateRange" min="15000" max="40000" step="500" value="18824" oninput="updateMudSim(this.value)">
+          <span class="mono" id="mudRateVal" style="font-weight:800;color:var(--cyan);font-size:12.5px">18.824 m&sup3;/minggu</span>
+        </div>
+        <div class="v2SimGrid">
+          <div class="v2Stat"><span>Estimasi Durasi Sisa</span><b id="mudWeeksOut" style="color:var(--amber)">13,7 Minggu</b></div>
+          <div class="v2Stat"><span>Percepatan Jadwal</span><b id="mudSavedOut" style="color:var(--teal)">0,0 Minggu (Baseline)</b></div>
+          <div class="v2Stat"><span>Kebutuhan Ritase/Hari</span><b id="mudTripsOut">204 rit/hari (&Oslash; 13,21 m&sup3;)</b></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:10px;color:var(--ink2)">
+          <span>Progres Terangkat: 176.556 m&sup3; (40,56%)</span><span>Sisa: 258.701 m&sup3; (59,44%)</span>
+        </div>
+        <div class="v2Bar"><div class="v2Fill" style="width:40.56%"></div></div>
+      </div>
     </section>
 
     <!-- TAB 05: BANK SOIL & QUARRY AREA -->
@@ -2060,6 +2163,19 @@ html.light #mpGuideCard ul { color: #1e3a52 !important; }
           <div id="wxLivePanel">Memuat data cuaca Tujuh Bukit…</div>
         </div>
       </div>
+      <div class="v2SimCard" id="v2TarpSim">
+        <h3><span>Simulasi Trigger Action Response Plan (TARP) Cuaca</span><span class="v2Badge ok" id="tarpBadge">TARP LEVEL 1 &bull; NORMAL</span></h3>
+        <p style="margin:0;font-size:12px;color:var(--ink2)">Ubah intensitas curah hujan terukur/prakiraan ECMWF untuk melihat protokol tindakan wajib pada <b>DAM 6A</b> dan <b>DAM 5</b>:</p>
+        <div class="v2SimRow">
+          <label for="rainSlider" style="font-size:12px"><b>Intensitas Hujan (mm/jam):</b></label>
+          <input type="range" id="rainSlider" min="0" max="30" step="1" value="2" oninput="updateRainTarp(this.value)">
+          <span class="mono" id="rainVal" style="font-weight:800;color:var(--teal);font-size:12.5px">2 mm/jam</span>
+        </div>
+        <div id="tarpActionBox" style="padding:10px 12px;border-radius:10px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);font-size:12px;color:var(--ink2)">
+          <b>Status Normal (&lt; 5 mm/jam):</b> Operasi hauling dan pemadatan Zone C berjalan penuh (DS &amp; NS). Lakukan perawatan rutin saluran <i>catchment breaker</i> dan siagakan pompa sump DAM 5.
+        </div>
+      </div>
+
 
       <div id="body-cuaca" style="margin-top:12px"></div>
     </section>
@@ -3368,9 +3484,10 @@ function sourceLinks(q){
     ['Wikipedia EN', `https://en.wikipedia.org/w/index.php?search=${e}`],
     ['Google', `https://www.google.com/search?q=${e}`],
     ['Google Scholar', `https://scholar.google.com/scholar?q=${e}`],
+    ['Gemini AI', `https://gemini.google.com/app?q=${e}`],
+    ['Copilot AI', `https://copilot.microsoft.com/?q=${e}`],
     ['ChatGPT', `https://chatgpt.com/?q=${e}`],
-    ['Gemini', `https://gemini.google.com/app`],
-    ['Claude', `https://claude.ai/new?q=${e}`],
+    ['Claude AI', `https://claude.ai/new?q=${e}`],
     ['Perplexity', `https://www.perplexity.ai/search?q=${e}`]
   ];
   return `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;padding-top:6px;border-top:1px solid var(--line)">
@@ -3419,6 +3536,110 @@ function speakText(btn){
   }catch(e){toast('Fitur suara tidak didukung peramban ini.');}
 }
 
+function classifyGeneralTopic(q){
+  const s = String(q||'').toLowerCase();
+  if(/gempa|tanah|lereng|bendungan|beton|fondasi|geoteknik|drainase|jembatan|sipil|struktur|aspal|sondir|spt|pile/.test(s))
+    return {
+      cat:'TEKNIK SIPIL & GEOTEKNIK', col:'#10b981', col2:'#38bdf8',
+      saran:[
+        'Lakukan verifikasi parameter lapangan (uji SPT/CPT, laboratorium kuat geser, dan muka air tanah) sebelum menetapkan dimensi desain.',
+        'Evaluasi keamanan berdasarkan standar nasional/internasional (SNI, Eurocode, atau pedoman PUPR/ICOLD) termasuk kondisi gempa dan hujan ekstrem.',
+        'Susun rencana instrumentasi & pemantauan berkala (piezometer, inklinometer, patok geser) guna deteksi dini perubahan perilaku struktur.'
+      ],
+      kes:'Pemahaman mekanisme fisik serta disiplin QA/QC lapangan adalah kunci utama menjaga keselamatan, efisiensi biaya, dan umur layan infrastruktur.'
+    };
+  if(/ai|python|html|javascript|kode|coding|program|komputer|server|data|gis|qgis|robot|software|aplikasi|web|cloud|database/.test(s))
+    return {
+      cat:'TEKNOLOGI, AI & PEMROGRAMAN', col:'#38bdf8', col2:'#8b5cf6',
+      saran:[
+        'Pecah masalah menjadi modul kecil yang mudah diuji, gunakan kontrol versi (Git), dan dokumentasikan input-output setiap fungsi.',
+        'Validasi hasil keluaran AI atau algoritma dengan data aktual/pengujian kasus tepi (edge case) sebelum digunakan untuk keputusan teknis.',
+        'Utamakan keamanan data, optimasi performa, dan antarmuka responsif agar nyaman digunakan di desktop maupun perangkat lapangan.'
+      ],
+      kes:'Integrasi pemrograman dan kecerdasan buatan mempercepat analisis serta visualisasi data, namun tetap membutuhkan verifikasi manusia.'
+    };
+  if(/hujan|cuaca|angin|iklim|badai|banjir|tsunami|gunung|laut|bumi|suhu|bmkg|ekologi|lingkungan|alam|hutan|polusi/.test(s))
+    return {
+      cat:'ALAM, CUACA & LINGKUNGAN', col:'#06b6d4', col2:'#10b981',
+      saran:[
+        'Pantau prakiraan multi-model (ECMWF, BMKG, radar Doppler) minimal beberapa jam sebelum aktivitas luar ruang atau konstruksi berisiko.',
+        'Siapkan sistem drainase, peringatan dini, dan rencana evakuasi/mitigasi (TARP) sesuai ambang batas curah hujan atau bahaya lokal.',
+        'Catat histori kejadian cuaca ekstrem di lokasi untuk memperbaiki model proyeksi dan desain kapasitas saluran di masa mendatang.'
+      ],
+      kes:'Kesiapsiagaan berbasis pemantauan cuaca waktu-nyata secara signifikan menekan risiko kerusakan, gangguan operasi, dan keselamatan.'
+    };
+  if(/sehat|obat|penyakit|dokter|gizi|makan|olahraga|tidur|jantung|demam|stres|vitamin|tubuh|medis/.test(s))
+    return {
+      cat:'KESEHATAN & GAYA HIDUP', col:'#fb7185', col2:'#f59e0b',
+      saran:[
+        'Jaga pola hidrasi, nutrisi seimbang, aktivitas fisik teratur, dan durasi tidur 7–8 jam untuk mendukung pemulihan tubuh optimal.',
+        'Lakukan pemeriksaan medis berkala bila gejala berlanjut atau memburuk; hindari diagnosis mandiri untuk keluhan serius.',
+        'Gunakan referensi medis resmi (Kemenkes, WHO, atau tenaga kesehatan profesional) sebelum mengonsumsi obat atau suplemen tertentu.'
+      ],
+      kes:'Informasi edukatif membantu pencegahan dan kesadaran kesehatan, namun konsultasi dokter tetap menjadi rujukan utama.'
+    };
+  if(/uang|bisnis|ekonomi|investasi|saham|harga|pajak|biaya|anggaran|rab|untung|rugi|manajemen|proyek|jadwal/.test(s))
+    return {
+      cat:'EKONOMI, MANAJEMEN & PROYEK', col:'#f59e0b', col2:'#10b981',
+      saran:[
+        'Susun analisis biaya-manfaat (CBA) dan pisahkan belanja modal (CAPEX) dengan biaya operasional (OPEX) serta dana cadangan risiko.',
+        'Pantau metrik kunci (KPI) seperti progres fisik vs biaya (EVM: CPI/SPI) secara berkala agar deviasi dapat dikoreksi sejak dini.',
+        'Bandingkan minimal 3 skenario (optimis, realistis, konservatif) sebelum mengambil keputusan finansial atau kontrak strategis.'
+      ],
+      kes:'Pengambilan keputusan berbasis data, mitigasi risiko terukur, dan disiplin pengendalian anggaran menghasilkan kinerja proyek yang berkelanjutan.'
+    };
+  return {
+    cat:'WAWASAN UMUM & PENELITIAN', col:'#a78bfa', col2:'#38bdf8',
+    saran:[
+      'Bandingkan informasi dari minimal dua sumber tepercaya (ensiklopedia Wikipedia, jurnal Google Scholar, atau dokumentasi resmi).',
+      'Periksa konteks waktu, lokasi, dan asumsi dasar dari setiap data atau klaim sebelum menerapkannya pada kasus nyata.',
+      'Gunakan tautan Google, Gemini AI, Copilot AI, ChatGPT, atau Perplexity di bawah ini untuk pendalaman referensi terbaru.'
+    ],
+    kes:'Pendekatan analitis yang memadukan pemahaman konsep, visualisasi masalah, dan verifikasi lintas sumber membantu memperoleh jawaban yang akurat dan aplikatif.'
+  };
+}
+
+function buildGeneralVisual(q, meta){
+  const safeQ = esc(String(q||'').slice(0,42));
+  const c1 = meta.col, c2 = meta.col2;
+  return `<div class="chatSvgBox">
+    <svg viewBox="0 0 420 132" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cg_${Date.now()%9999}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${c1}" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="${c2}" stop-opacity="0.14"/>
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="416" height="128" rx="10" fill="rgba(6,22,38,.78)" stroke="${c1}" stroke-width="1.2"/>
+      <text x="16" y="22" fill="${c1}" font-size="9.5" font-weight="bold" font-family="monospace">${meta.cat}</text>
+      <text x="16" y="38" fill="#e8f3f9" font-size="11.5" font-weight="bold">${safeQ}</text>
+      <!-- Conceptual 4-pillar diagram -->
+      <rect x="16" y="54" width="88" height="58" rx="7" fill="rgba(56,189,248,.12)" stroke="${c2}" stroke-width="1"/>
+      <text x="60" y="75" fill="${c2}" font-size="9" font-weight="bold" text-anchor="middle" font-family="monospace">1. KONSEP</text>
+      <text x="60" y="92" fill="#c5dae6" font-size="8.2" text-anchor="middle">Definisi &amp; Inti</text>
+      <text x="60" y="103" fill="#8aa6b8" font-size="7.5" text-anchor="middle">Prinsip Dasar</text>
+
+      <line x1="104" y1="83" x2="116" y2="83" stroke="${c1}" stroke-width="1.8"/>
+      <rect x="116" y="54" width="88" height="58" rx="7" fill="rgba(16,185,129,.12)" stroke="${c1}" stroke-width="1"/>
+      <text x="160" y="75" fill="${c1}" font-size="9" font-weight="bold" text-anchor="middle" font-family="monospace">2. ANALISIS</text>
+      <text x="160" y="92" fill="#c5dae6" font-size="8.2" text-anchor="middle">Faktor &amp; Data</text>
+      <text x="160" y="103" fill="#8aa6b8" font-size="7.5" text-anchor="middle">Mekanisme</text>
+
+      <line x1="204" y1="83" x2="216" y2="83" stroke="${c1}" stroke-width="1.8"/>
+      <rect x="216" y="54" width="88" height="58" rx="7" fill="rgba(245,158,11,.12)" stroke="#f59e0b" stroke-width="1"/>
+      <text x="260" y="75" fill="#fbbf24" font-size="9" font-weight="bold" text-anchor="middle" font-family="monospace">3. SARAN</text>
+      <text x="260" y="92" fill="#c5dae6" font-size="8.2" text-anchor="middle">Langkah Teknis</text>
+      <text x="260" y="103" fill="#8aa6b8" font-size="7.5" text-anchor="middle">Mitigasi &amp; Cek</text>
+
+      <line x1="304" y1="83" x2="316" y2="83" stroke="${c1}" stroke-width="1.8"/>
+      <rect x="316" y="54" width="88" height="58" rx="7" fill="rgba(167,139,250,.14)" stroke="#a78bfa" stroke-width="1"/>
+      <text x="360" y="75" fill="#c4b5fd" font-size="9" font-weight="bold" text-anchor="middle" font-family="monospace">4. SUMBER</text>
+      <text x="360" y="92" fill="#c5dae6" font-size="8.2" text-anchor="middle">Wiki &bull; Google</text>
+      <text x="360" y="103" fill="#8aa6b8" font-size="7.5" text-anchor="middle">AI Terverifikasi</text>
+    </svg>
+  </div>`;
+}
+
 async function handleChatQuery(q){
   const log = CHAT.root?.querySelector('.chatLog'); if(!log) return;
   const u = document.createElement('div');
@@ -3432,7 +3653,7 @@ async function handleChatQuery(q){
     ((ql.includes('quarry')||ql.includes('bank soil')||ql.includes('disposal')) && t.id==='05') ||
     ((ql.includes('material')||ql.includes('zone c')||ql.includes('635')||ql.includes('ritase')) && t.id==='06') ||
     ((ql.includes('elevasi')||ql.includes('layer')||ql.includes('39,58')||ql.includes('embankment')) && t.id==='07') ||
-    ((ql.includes('cuaca')||ql.includes('windy')||ql.includes('hujan')||ql.includes('angin')) && t.id==='08') ||
+    ((ql.includes('cuaca')||ql.includes('windy')||ql.includes('hujan')||ql.includes('angin')||ql.includes('tarp')) && t.id==='08') ||
     ((ql.includes('condition')||ql.includes('underdrainage')||ql.includes('2.649')) && t.id==='02') ||
     ((ql.includes('ringkasan')||ql.includes('dasbor')||ql.includes('hlp')) && t.id==='01')
   );
@@ -3440,8 +3661,10 @@ async function handleChatQuery(q){
 
   const holder = document.createElement('div');
   holder.className = 'chatCard';
-  holder.innerHTML = `<div class="mut">Mencari referensi Wikipedia &amp; sumber eksternal untuk &ldquo;${esc(q)}&rdquo;…</div>`;
+  holder.innerHTML = `<div class="mut">Menganalisis pertanyaan &amp; mencari referensi Wikipedia untuk &ldquo;${esc(q)}&rdquo;…</div>`;
   log.appendChild(holder); log.scrollTop = log.scrollHeight;
+
+  const meta = classifyGeneralTopic(q);
   let wiki = null;
   for(const lang of ['id','en']){
     try{
@@ -3449,13 +3672,30 @@ async function handleChatQuery(q){
       if(r.ok){ const j = await r.json(); if(j.extract){ wiki = j; break; } }
     }catch(e){}
   }
-  holder.innerHTML = wiki
-    ? `<span class="pill v">REFERENSI WIKIPEDIA</span> <b style="margin-left:6px">${esc(wiki.title)}</b>
-       <p style="margin-top:6px">${esc(wiki.extract).slice(0,750)}</p>
-       ${sourceLinks(wiki.title)}`
-    : `<b>Penjelasan Topik: ${esc(q)}</b>
-       <p style="margin-top:6px">Topik spesifik ini tidak tercantum langsung pada 12 slide Daily Review 04–10 Desember 2026. Gunakan tautan verifikasi Wikipedia, Google Scholar, atau asisten AI di bawah ini untuk penelusuran lanjutan:</p>
-       ${sourceLinks(q)}`;
+
+  const wikiThumb = (wiki && wiki.thumbnail && wiki.thumbnail.source)
+    ? `<img src="${wiki.thumbnail.source}" alt="${esc(wiki.title)}" style="max-width:100%;max-height:150px;border-radius:8px;margin-top:6px;border:1px solid var(--line2);display:block"/>`
+    : '';
+  const detailText = wiki
+    ? `<p style="margin-top:6px">${esc(wiki.extract)}</p>${wikiThumb}`
+    : `<p style="margin-top:6px">Pertanyaan <b>&ldquo;${esc(q)}&rdquo;</b> berada di luar topik laporan harian <i>HLP Daily Review 04–10 Desember 2026</i>, namun telah diklasifikasikan dalam domain <b>${meta.cat}</b>. Gunakan kerangka 4-tahap visual di bawah ini serta tautan referensi langsung untuk membaca rincian terverifikasi secara menyeluruh.</p>`;
+
+  holder.innerHTML = `
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="pill v">${meta.cat}</span>
+      <b>${wiki ? esc(wiki.title) : esc(q)}</b>
+    </div>
+    <div class="sec">PENJELASAN RINCI</div>
+    ${detailText}
+    <div class="sec">VISUALISASI KONSEP &amp; ALUR</div>
+    ${buildGeneralVisual(wiki ? wiki.title : q, meta)}
+    <div class="sec" style="color:var(--amber)">SARAN TEKNIS &amp; REKOMENDASI</div>
+    <ul class="cl">${meta.saran.map(s=>`<li style="font-size:11.5px">${esc(s)}</li>`).join('')}</ul>
+    <div class="note ok" style="margin-top:6px;font-size:11.5px"><b>Kesimpulan:</b> ${esc(meta.kes)}</div>
+    ${sourceLinks(wiki ? wiki.title : q)}
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+      <button class="tbtn" onclick="speakText(this)" type="button" style="padding:5px 9px;font-size:10px">&#128266; Baca Suara</button>
+    </div>`;
   log.scrollTop = log.scrollHeight;
 }
 
@@ -8906,6 +9146,53 @@ if(document.readyState!=='loading') initMusic();
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+</script>
+<script id="v2_sim_js">
+function updateMudSim(val){
+  var rate = Number(val) || 18824;
+  var rem = 258701;
+  var baseWeeks = rem / 18824;
+  var newWeeks = rem / rate;
+  var saved = baseWeeks - newWeeks;
+  var tripsPerDay = Math.round((rate / 7) / 13.21);
+  var rVal = document.getElementById('mudRateVal');
+  var wOut = document.getElementById('mudWeeksOut');
+  var sOut = document.getElementById('mudSavedOut');
+  var tOut = document.getElementById('mudTripsOut');
+  if(rVal) rVal.textContent = rate.toLocaleString('id-ID') + ' m\u00b3/minggu';
+  if(wOut) wOut.textContent = newWeeks.toFixed(1).replace('.', ',') + ' Minggu';
+  if(sOut) sOut.textContent = saved >= 0.05
+    ? 'Lebih cepat ' + saved.toFixed(1).replace('.', ',') + ' minggu'
+    : (saved <= -0.05 ? 'Lebih lambat ' + Math.abs(saved).toFixed(1).replace('.', ',') + ' minggu' : '0,0 Minggu (Baseline)');
+  if(tOut) tOut.textContent = tripsPerDay + ' rit/hari (\u00d8 13,21 m\u00b3)';
+}
+function updateRainTarp(val){
+  var mm = Number(val) || 0;
+  var rv = document.getElementById('rainVal');
+  var badge = document.getElementById('tarpBadge');
+  var box = document.getElementById('tarpActionBox');
+  if(rv) rv.textContent = mm + ' mm/jam';
+  if(!badge || !box) return;
+  if(mm > 15){
+    badge.className = 'v2Badge bad';
+    badge.textContent = 'TARP LEVEL 3 \u2022 STOP HAULING';
+    box.style.background = 'rgba(251,113,133,.15)';
+    box.style.borderColor = 'rgba(251,113,133,.5)';
+    box.innerHTML = '<b>HENTI HAULING (&gt; 15 mm/jam):</b> Hentikan seluruh lalu lintas ADT karena jalan licin &amp; visibilitas rendah. Operasikan penuh seluruh pompa <i>Temporary Sump Dewatering</i> DAM 5. Setelah hujan reda, wajib <b>Scraping After Rain (5–10 cm)</b> &amp; uji kepadatan ulang di DAM 6A.';
+  } else if(mm > 5){
+    badge.className = 'v2Badge warn';
+    badge.textContent = 'TARP LEVEL 2 \u2022 SIAGA POMPA';
+    box.style.background = 'rgba(245,158,11,.15)';
+    box.style.borderColor = 'rgba(245,158,11,.5)';
+    box.innerHTML = '<b>WASPADA HUJAN (&gt; 5 mm/jam):</b> Lakukan <i>smooth-drum sealing roll</i> pada permukaan Zone C DAM 6A, bersihkan alur <i>temporary catchment breaker</i>, dan siagakan operator pompa cadangan di sump DAM 5.';
+  } else {
+    badge.className = 'v2Badge ok';
+    badge.textContent = 'TARP LEVEL 1 \u2022 NORMAL';
+    box.style.background = 'rgba(16,185,129,.12)';
+    box.style.borderColor = 'rgba(16,185,129,.4)';
+    box.innerHTML = '<b>Status Normal (&lt; 5 mm/jam):</b> Operasi hauling dan pemadatan Zone C berjalan penuh (DS &amp; NS). Lakukan perawatan rutin saluran <i>catchment breaker</i> dan siagakan pompa sump DAM 5.';
+  }
+}
 </script>
 </body>
 </html>
