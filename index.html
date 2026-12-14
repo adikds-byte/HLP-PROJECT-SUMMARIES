@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script>try{if(localStorage.getItem("hlp-theme-v1")==="light"){document.documentElement.classList.add("light");}}catch(e){}</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>HLP PROJECT SUMMARIES COMMAND CENTRE PRO v2.0 — Daily Review Closure DAM 6A &amp; DAM 5, Tujuh Bukit</title>
+<meta name="description" content="Aplikasi HLP Project Summaries Daily Review Closure DAM 6A dan DAM 5 (04–10 Desember 2026) PT Bumi Suksesindo & PT Cipta Harmoni Selaras dengan 3D Bumi Nyata Three.js (Loading, Background & Screensaver), Radar Cuaca Windy, Ekspor Word, dan Chatbot AI." />
+<meta name="theme-color" content="#04101c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304101c'/%3E%3Cpath d='M8 44 L20 24 L31 35 L42 17 L56 44 Z' fill='%2310b981'/%3E%3Ccircle cx='47' cy='15' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --bg:#04101c; --bg2:#061726; --bg3:#0a2233;
+  --panel:rgba(8,26,40,.82); --panel2:rgba(10,34,51,.94);
+  --line:rgba(56,189,248,.18); --line2:rgba(56,189,248,.36);
+  --ink:#e8f3f9; --ink2:#c3d8e4; --mut:#89a5b6; --mut2:#5f7d8f;
+  --teal:#10b981; --cyan:#38bdf8; --amber:#f59e0b; --rose:#fb7185; --violet:#a78bfa; --lime:#a3e635;
+  --sh:0 18px 50px rgba(0,0,0,.48);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+}
+html.light{
+  --bg:#f0f6fb; --bg2:#ffffff; --bg3:#e4eff8;
+  --panel:rgba(255,255,255,.92); --panel2:#ffffff;
+  --line:rgba(14,116,144,.18); --line2:rgba(14,116,144,.36);
+  --ink:#0b1f33; --ink2:#1e3a52; --mut:#47657d; --mut2:#64748b;
+  --sh:0 12px 34px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;scroll-behavior:smooth}
+body{
+  background:radial-gradient(1200px 700px at 12% -8%,rgba(16,185,129,.12),transparent 60%),
+             radial-gradient(1000px 600px at 92% 0%,rgba(56,189,248,.12),transparent 58%),
+             var(--bg);
+  color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.58;
+  min-height:100vh;overflow-x:hidden;
+}
+html.light body{background:linear-gradient(160deg,#eef6fc,#f8fbfe 50%,#e8f4f8)}
+.gridbg{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(rgba(56,189,248,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.035) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(circle at 50% 20%,#000 30%,transparent 85%)}
+.wrap{position:relative;z-index:2;padding:0 16px 128px;transition:opacity .4s ease,transform .4s ease}
+#appShell.earth-free-view .wrap{opacity:.06;pointer-events:none;transform:scale(.985)}
+.mono{font-family:var(--mono)}
+.grad{background:linear-gradient(100deg,#10b981,#38bdf8 52%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.earth-interactive{cursor:grab;touch-action:none}
+.earth-interactive:active{cursor:grabbing}
+
+/* ---------- BACKGROUND 3D BUMI NYATA + FLOATING HUD ---------- */
+#bgEarthContainer{
+  position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:radial-gradient(ellipse at center,#07162c 0%,#020617 75%,#01030a 100%);
+  opacity:.52;transition:opacity .5s ease;
+}
+html.light #bgEarthContainer{opacity:.24}
+#bgEarthContainer.full-view{opacity:1 !important}
+#bgEarthCanvas{width:100%;height:100%}
+
+#earthHud{
+  position:fixed;left:16px;bottom:20px;z-index:8600;
+  display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  background:rgba(2,10,22,.88);backdrop-filter:blur(12px);
+  border:1px solid rgba(56,189,248,.48);box-shadow:0 12px 32px rgba(0,0,0,.55);
+  font-family:var(--mono);font-size:10px;
+}
+.ehDot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 10px #10b981;animation:pulse 2s infinite}
+.ehBtn{
+  min-width:25px;height:25px;padding:0 7px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(56,189,248,.4);background:rgba(10,34,51,.9);color:#e0f2fe;
+  font-family:var(--mono);font-size:11px;font-weight:800;transition:.16s;
+}
+.ehBtn:hover{background:#0284c7;border-color:#7dd3fc;color:#fff}
+.ehBtn.amber{border-color:rgba(245,158,11,.5);color:#fcd34d}
+.ehBtn.amber:hover{background:#d97706;color:#fff}
+.ehBtn.wide{padding:0 11px;background:rgba(14,116,144,.45);border-color:rgba(56,189,248,.55);color:#bae6fd}
+.ehBtn.wide:hover{background:#0891b2;color:#fff}
+
+/* ---------- TOP BAR ---------- */
+.top{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px) saturate(140%);
+  background:linear-gradient(180deg,rgba(4,16,28,.94),rgba(4,16,28,.78));border-bottom:1px solid var(--line)}
+html.light .top{background:rgba(255,255,255,.92)}
+.topin{padding:9px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.blogo{width:40px;height:40px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+  background:conic-gradient(from 210deg,#10b981,#38bdf8,#a78bfa,#f59e0b,#10b981);
+  box-shadow:0 0 0 1px rgba(255,255,255,.14),0 8px 24px rgba(16,185,129,.3)}
+.blogo svg{width:22px;height:22px;color:#04101c}
+.bname{font-weight:900;font-size:15px;letter-spacing:.02em;line-height:1.15}
+.bsub{font-family:var(--mono);font-size:9.5px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.topsp{flex:1 1 auto}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);
+  background:rgba(56,189,248,.08);font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;color:var(--ink2);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.tbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;cursor:pointer;
+  border:1px solid var(--line2);background:rgba(10,34,51,.72);color:var(--ink);font-weight:700;font-size:11.2px;
+  transition:.18s;white-space:nowrap}
+html.light .tbtn{background:#f1f7fc}
+.tbtn:hover{background:rgba(56,189,248,.18);border-color:var(--cyan);transform:translateY(-1px)}
+.tbtn.prim{background:linear-gradient(120deg,#0e7f63,#0b6d8c);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(16,185,129,.28)}
+.tbtn.on{background:rgba(245,158,11,.22);border-color:rgba(245,158,11,.55);color:#fcd34d}
+html.light .tbtn.on{color:#b45309}
+
+/* ---------- ANIMATED HEADER CLOCK ---------- */
+#hClock{position:relative;padding:5px 12px;border-radius:12px;isolation:isolate;text-align:right;
+  background:linear-gradient(150deg,rgba(3,14,24,.92),rgba(6,24,38,.92));
+  border:1px solid rgba(56,189,248,.32);min-width:190px}
+html.light #hClock{background:#f0f8ff}
+#hClock b{display:block;font-family:var(--mono);font-size:14px;font-weight:800;
+  background:linear-gradient(92deg,#67e8f9,#ffffff,#fde68a,#6ee7b7,#67e8f9);background-size:240% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:hcFlow 5s linear infinite}
+html.light #hClock b{background:linear-gradient(92deg,#0369a1,#0f766e,#b45309);-webkit-background-clip:text;background-clip:text}
+#hClock i{display:block;font-style:normal;font-family:var(--mono);font-size:9.3px;font-weight:700;
+  background:linear-gradient(90deg,#fcd34d,#fb923c,#38bdf8,#fcd34d);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:hcFlow 7s linear infinite}
+html.light #hClock i{background:none;color:#b45309}
+@keyframes hcFlow{0%{background-position:0% 0}100%{background-position:240% 0}}
+
+/* ---------- NAV TABS ---------- */
+.nav{position:sticky;top:60px;z-index:55;backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(6,23,38,.94),rgba(6,23,38,.82));border-bottom:1px solid var(--line)}
+html.light .nav{background:rgba(241,247,252,.94)}
+.navin{padding:8px 16px;display:flex;gap:6px;overflow-x:auto;flex-wrap:wrap}
+.nb{position:relative;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;cursor:pointer;
+  border:1px solid transparent;background:transparent;color:var(--mut);font-weight:700;font-size:11.3px;white-space:nowrap;transition:.16s}
+.nb:hover{color:var(--ink);background:rgba(56,189,248,.10)}
+.nb.on{color:#031018;background:linear-gradient(120deg,#38bdf8,#10b981);box-shadow:0 8px 20px rgba(56,189,248,.26)}
+.nb .num{font-family:var(--mono);font-size:9px;opacity:.8}
+.nb .badge{position:absolute;top:-3px;right:-3px;width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+
+/* ---------- CONTENT & CARDS ---------- */
+section.tab{display:none;animation:fade .3s ease}
+section.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.h2{display:flex;align-items:center;gap:10px;margin:18px 0 6px;font-size:19.5px;font-weight:900;letter-spacing:-.01em;flex-wrap:wrap}
+.h2 .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);min-width:40px}
+.h2 .tag{font-family:var(--mono);font-size:9.2px;letter-spacing:.13em;color:var(--cyan);border:1px solid var(--line2);padding:3px 8px;border-radius:6px;background:rgba(56,189,248,.08)}
+.lead{color:var(--ink2);max-width:105ch;font-size:13.3px;margin:0 0 12px}
+.mut{color:var(--mut)}
+.card{background:linear-gradient(165deg,rgba(12,36,54,.84),rgba(6,20,32,.90));backdrop-filter:blur(8px);border:1px solid var(--line);
+  border-radius:16px;padding:16px;box-shadow:var(--sh);position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+html.light .card{background:rgba(255,255,255,.94)}
+.card:hover{transform:translateY(-2px);border-color:var(--line2)}
+.card h3{margin:0 0 9px;font-size:14.2px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(56,189,248,.15);color:var(--cyan);flex:0 0 auto;font-family:var(--mono);font-size:11px;font-weight:900}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g23{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g23{grid-template-columns:1fr}}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.kpi{position:relative;padding:13px 14px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(12,36,54,.88),rgba(6,20,32,.92));backdrop-filter:blur(8px);overflow:hidden}
+html.light .kpi{background:rgba(247,251,255,.95)}
+.kpi:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3.5px;background:var(--k,var(--cyan));box-shadow:0 0 14px var(--k,var(--cyan))}
+.kpi .l{font-family:var(--mono);font-size:9.3px;letter-spacing:.09em;color:var(--mut);text-transform:uppercase}
+.kpi .v{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:3px 0 1px;color:var(--k,var(--cyan));line-height:1.12}
+.kpi .v small{font-size:11.5px;font-weight:700;color:var(--ink2);margin-left:3px}
+.kpi .d{font-size:11px;color:var(--mut)}
+
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th{background:rgba(56,189,248,.13);color:var(--ink);text-align:left;padding:8px 9px;font-family:var(--mono);
+  font-size:9.8px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line2);position:sticky;top:0}
+table.t td{padding:7.5px 9px;border-bottom:1px solid rgba(56,189,248,.1);color:var(--ink2);vertical-align:top}
+table.t tr:nth-child(even) td{background:rgba(56,189,248,.03)}
+table.t tr:hover td{background:rgba(56,189,248,.09)}
+table.t tr.tot td{background:rgba(16,185,129,.14);font-weight:800;color:var(--ink);border-top:2px solid var(--teal)}
+.tblwrap{overflow:auto;max-height:480px;border-radius:12px;border:1px solid var(--line)}
+.pill{display:inline-block;padding:2.5px 8px;border-radius:999px;font-family:var(--mono);font-size:9.2px;letter-spacing:.05em;border:1px solid;font-weight:700}
+.pill.t{color:var(--teal);border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.12)}
+.pill.a{color:var(--amber);border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.12)}
+.pill.r{color:var(--rose);border-color:rgba(251,113,133,.45);background:rgba(251,113,133,.12)}
+.pill.c{color:var(--cyan);border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.12)}
+.pill.v{color:var(--violet);border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.12)}
+ul.cl{list-style:none;padding:0;margin:6px 0 0}
+ul.cl li{position:relative;padding-left:18px;margin-bottom:7px;color:var(--ink2);font-size:12.6px;line-height:1.58}
+ul.cl li:before{content:"";position:absolute;left:4px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--teal);box-shadow:0 0 8px var(--teal)}
+ul.cl li b{color:var(--ink)}
+.note{border-left:3.5px solid var(--amber);background:rgba(245,158,11,.09);padding:10px 12px;border-radius:0 10px 10px 0;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.note b{color:var(--amber)}
+.note.ok{border-left-color:var(--teal);background:rgba(16,185,129,.09)}
+.note.ok b{color:var(--teal)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;border:1px solid var(--line2);
+  background:linear-gradient(120deg,rgba(8,32,48,.76),rgba(5,20,32,.86) 45%,rgba(10,28,46,.76));
+  backdrop-filter:blur(6px);box-shadow:var(--sh)}
+html.light .hero{background:linear-gradient(120deg,rgba(231,244,252,.92),rgba(247,251,255,.94) 50%,rgba(234,247,242,.92))}
+.heroIn{position:relative;z-index:2;display:flex;gap:18px;align-items:center;padding:20px 22px;flex-wrap:wrap}
+.heroL{flex:1 1 460px;min-width:0}
+.heroLead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.heroS{color:var(--ink2);font-size:13.2px;max-width:74ch;margin:8px 0 0}
+.heroClock{margin-top:12px;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.heroTime{font-family:var(--mono);font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1;
+  background:linear-gradient(100deg,#a7f3d0,#38bdf8 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.light .heroTime{background:linear-gradient(100deg,#0f766e,#0369a1);-webkit-background-clip:text;background-clip:text}
+.heroDates{display:flex;flex-direction:column;gap:2px;padding-bottom:2px}
+.heroDates b{font-size:12.8px;color:var(--ink)}
+.heroDates span{font-size:11.2px;color:var(--amber);font-family:var(--mono);font-weight:700}
+
+/* ---------- 3D BOOT LOADING FULLSCREEN (THREE.JS REALISTIC EARTH) ---------- */
+#bootOv{
+  position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:clamp(16px,3vh,30px);overflow:hidden;
+  background:radial-gradient(ellipse at center,#07162c 0%,#020617 72%,#01030a 100%);
+  transition:opacity .65s ease,visibility .65s ease;
+}
+#bootOv.gone{opacity:0;visibility:hidden;pointer-events:none}
+#loadingEarthCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.bootVeil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 50% 48%,rgba(2,6,23,0) 34%,rgba(2,6,23,.52) 72%,rgba(2,6,23,.88) 100%)}
+.bootTop{position:relative;z-index:3;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bootBadge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:12px;
+  background:rgba(2,6,23,.78);border:1px solid rgba(56,189,248,.45);backdrop-filter:blur(8px);font-family:var(--mono);font-size:10.5px;color:#e0f2fe}
+.bootIn{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 26px;text-align:center;
+  border-radius:24px;background:radial-gradient(120% 130% at 50% 45%,rgba(2,8,20,.62),rgba(2,8,20,.26) 68%,transparent 88%);
+  backdrop-filter:blur(3px);max-width:min(780px,95vw);pointer-events:none}
+.bootKicker{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:#38bdf8;font-weight:700}
+.bootTitle{font-size:clamp(20px,3.3vw,31px);font-weight:900;margin:2px 0;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.85)}
+.bootClock{font-family:var(--mono);font-size:clamp(42px,8.5vw,74px);font-weight:900;line-height:1;
+  background:linear-gradient(100deg,#a7f3d0,#38bdf8 52%,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(0,0,0,.85))}
+.bootCalPill{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:4px;
+  padding:6px 16px;border-radius:999px;background:rgba(2,6,23,.82);border:1px solid rgba(56,189,248,.48);font-family:var(--mono);font-size:11.5px}
+.bootDate{color:#34d399;font-weight:800;text-transform:uppercase}
+.bootHij{color:#fbbf24;font-weight:800}
+.bootBar{width:min(380px,80vw);height:7px;border-radius:999px;background:rgba(56,189,248,.18);overflow:hidden;margin-top:10px;border:1px solid rgba(56,189,248,.3)}
+.bootBar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#10b981,#38bdf8,#f59e0b);transition:width .28s}
+.bootStatus{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#cbd5e1;margin-top:4px}
+.bootActions{position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+
+/* ---------- 3D BUMI SCREENSAVER FULLSCREEN (THREE.JS + ORBITING MODULES) ---------- */
+#ssOv{
+  position:fixed;inset:0;z-index:98000;display:none;overflow:hidden;
+  background:radial-gradient(ellipse at center,#07162c 0%,#020617 75%,#000 100%);
+  opacity:0;transition:opacity .45s ease;
+}
+#ssOv.on{display:block}
+#ssOv.vis{opacity:1}
+#ssEarthCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#ssOrbitLayer{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#ssVeil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 50% 46%,rgba(2,6,23,0) 38%,rgba(2,6,23,.48) 74%,rgba(2,6,23,.86) 100%)}
+.ssIn{position:relative;z-index:6;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(14px,2.6vh,28px);pointer-events:none}
+.ssTopBar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;pointer-events:auto}
+.ssBrandBox{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;
+  background:rgba(2,6,23,.78);border:1px solid rgba(56,189,248,.45);backdrop-filter:blur(8px)}
+.ssCenter{text-align:center;my:auto;pointer-events:none}
+.ssKicker{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:#38bdf8;font-weight:800}
+.ssSubTitle{font-size:clamp(15px,2.2vw,22px);font-weight:900;color:#fde68a;margin:2px 0;text-shadow:0 0 18px rgba(250,204,21,.45)}
+.ssClock{font-family:var(--mono);font-size:clamp(44px,9.2vw,96px);font-weight:900;line-height:1;
+  background:linear-gradient(100deg,#67e8f9,#ffffff 48%,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(0,0,0,.9))}
+.ssCalPill{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:6px;
+  padding:7px 18px;border-radius:999px;background:rgba(2,6,23,.84);border:1px solid rgba(56,189,248,.5);font-family:var(--mono);font-size:12px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.ssDates{color:#34d399;font-weight:800;text-transform:uppercase}
+.ssHij{color:#fbbf24;font-weight:800}
+
+.ssQuote{max-width:min(780px,94vw);width:100%;text-align:center;padding:15px 20px;border-radius:18px;pointer-events:auto;
+  background:rgba(2,8,20,.84);border:1.5px solid rgba(250,204,21,.48);backdrop-filter:blur(12px);
+  box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 22px rgba(250,204,21,.15)}
+.ssQhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(148,163,184,.2);padding-bottom:8px;margin-bottom:8px;font-family:var(--mono);font-size:10.5px}
+.ssCatTabs{display:flex;flex-wrap:wrap;gap:5px}
+.ssCatBtn{padding:4px 9px;border-radius:8px;border:1px solid rgba(56,189,248,.3);background:rgba(15,23,42,.85);color:#cbd5e1;font-family:var(--mono);font-size:10px;font-weight:700;cursor:pointer}
+.ssCatBtn.on{background:#0d9488;border-color:#2dd4bf;color:#fff}
+.ssQtag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#fbbf24;margin-bottom:4px;font-weight:800}
+.ssQar{font-size:clamp(18px,2.5vw,25px);line-height:1.9;color:#fef08a;direction:rtl;font-family:"Traditional Arabic","Scheherazade New","Segoe UI",serif;margin-bottom:4px}
+.ssQlatin{font-size:11.5px;font-style:italic;color:#7dd3fc;margin-bottom:4px}
+.ssQtext{font-size:clamp(13px,1.75vw,16.5px);color:#f8fafc;font-weight:600;line-height:1.55}
+.ssQsrc{font-size:10.5px;color:#94a3b8;margin-top:5px;font-family:var(--mono)}
+.ssBar{width:min(420px,80vw);height:4px;border-radius:3px;background:rgba(56,189,248,.18);overflow:hidden;margin:9px auto 0}
+.ssBar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#10b981,#38bdf8,#f59e0b)}
+.ssBtn{border:1px solid rgba(56,189,248,.42);background:rgba(10,34,51,.85);color:#f1f5f9;border-radius:10px;padding:6px 12px;font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer;transition:.16s}
+.ssBtn:hover{background:rgba(56,189,248,.26)}
+.ssBtn.cyan{background:rgba(8,145,178,.85);border-color:#38bdf8}
+.ssBtn.amber{border-color:rgba(245,158,11,.55);color:#fcd34d}
+.ssBtn.rose{background:#e11d48;border-color:#fb7185;color:#fff}
+
+/* Orbiting Pills in Screensaver 3D */
+.orbit-mod-btn{
+  position:absolute;top:50%;left:50%;margin-top:-15px;margin-left:-75px;
+  background:rgba(2,6,23,.86);border:1px solid rgba(20,184,166,.75);color:#5eead4;
+  padding:6px 13px;border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:700;
+  white-space:nowrap;pointer-events:auto;cursor:pointer;
+  box-shadow:0 0 16px rgba(20,184,166,.4);
+  animation:floatOrbitMod 9.5s linear forwards;
+  display:inline-flex;gap:6px;align-items:center;
+}
+.orbit-mod-btn:hover{background:rgba(20,184,166,.3);border-color:#facc15;color:#fef08a}
+@keyframes floatOrbitMod{
+  0%{opacity:0;transform:rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle))) scale(.65)}
+  15%{opacity:.95;transform:rotate(calc(var(--angle) + 20deg)) translateX(var(--radius)) rotate(calc(-1 * (var(--angle) + 20deg))) scale(1)}
+  85%{opacity:.95;transform:rotate(calc(var(--angle) + 95deg)) translateX(var(--radius)) rotate(calc(-1 * (var(--angle) + 95deg))) scale(1)}
+  100%{opacity:0;transform:rotate(calc(var(--angle) + 115deg)) translateX(var(--radius)) rotate(calc(-1 * (var(--angle) + 115deg))) scale(.65)}
+}
+
+/* ---------- INTERACTIVE SITE MAP SVG STAGE ---------- */
+.siteStage{border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#051422;position:relative}
+.siteStage svg{display:block;width:100%;height:auto}
+.zonePin{cursor:pointer;transition:.16s}
+.zonePin:hover{filter:brightness(1.25)}
+
+/* ---------- WINDY & WEATHER ---------- */
+.wxRow{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:stretch}
+@media(max-width:1020px){.wxRow{grid-template-columns:1fr}}
+.windyTool{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.windyTool button{border:1px solid var(--line2);background:rgba(10,34,51,.75);color:var(--mut);border-radius:8px;padding:6px 12px;font-size:11.3px;font-weight:700;cursor:pointer}
+html.light .windyTool button{background:#eff6fc}
+.windyTool button.on{background:linear-gradient(120deg,#0e7f63,#0b6d8c);color:#fff;border-color:transparent}
+.windyBox{position:relative;min-height:390px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#04101c}
+.wxKpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.wxKpi>div{padding:8px;border-radius:10px;border:1px solid var(--line);background:rgba(8,24,38,.55)}
+html.light .wxKpi>div{background:#f4f9fd}
+.wxKpi i{display:block;font-style:normal;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.wxKpi b{display:block;font-family:var(--mono);font-size:13.5px;margin-top:2px;color:var(--cyan)}
+.wxBars{display:flex;align-items:flex-end;gap:3px;height:86px;padding:6px 8px 0;border-radius:10px;border:1px solid var(--line);background:rgba(4,16,28,.45);margin-top:8px}
+html.light .wxBars{background:#f4f9fd}
+.wxBar{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:100%}
+.wxBar i{width:100%;max-width:14px;border-radius:3px 3px 1px 1px;display:block}
+.wxBar span{font-family:var(--mono);font-size:7.5px;color:var(--mut)}
+
+/* ---------- FLOATING DOCK & CHATBOT ---------- */
+#fabDock{position:fixed;right:16px;bottom:20px;z-index:8500;display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+#fabDock .fabRow{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+#fabDock.hid .fabRow{display:none}
+.fabBtnRound{width:50px;height:50px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:#fff;position:relative;
+  box-shadow:0 14px 36px rgba(0,0,0,.52);transition:.18s;border:1px solid rgba(255,255,255,.24);font-size:18px}
+.fabBtnRound:hover{transform:translateY(-2px) scale(1.05)}
+#chatFab{background:radial-gradient(circle at 32% 28%,#7c3aed,#0b2233 74%)}
+#ssFab{background:radial-gradient(circle at 32% 28%,#0e7490,#071a2a 74%)}
+#ssCfgFab{background:radial-gradient(circle at 32% 28%,#9333ea,#1e1035 74%)}
+#musicFab{background:radial-gradient(circle at 32% 28%,#059669,#06221b 74%)}
+#chatFab .cnt{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--amber);color:#1f1206;
+  font-size:9.5px;font-weight:900;display:none;place-items:center;padding:0 4px;font-family:var(--mono)}
+#chatFab .cnt.on{display:grid}
+#fabToggle{width:36px;height:22px;border-radius:9px;border:1px solid var(--line2);background:rgba(10,34,51,.9);color:var(--cyan);cursor:pointer;font-size:11px;font-weight:800}
+
+#chatOv{position:fixed;right:16px;bottom:270px;z-index:8550;width:min(480px,calc(100vw - 24px));height:min(68vh,610px);
+  display:none;flex-direction:column;border-radius:16px;overflow:hidden;border:1px solid var(--line2);
+  background:linear-gradient(165deg,rgba(9,30,46,.98),rgba(4,14,24,.99));box-shadow:0 30px 80px rgba(0,0,0,.68)}
+html.light #chatOv{background:#ffffff}
+#chatOv.on{display:flex;animation:fade .22s ease}
+.chatHead{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(124,58,237,.22),rgba(56,189,248,.12),transparent)}
+.chatLog{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:10px;max-height:540px}
+.chatInRow{display:flex;gap:6px;padding:8px 10px 4px;border-top:1px solid var(--line)}
+.chatIn{flex:1;padding:9px 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(4,16,28,.75);color:var(--ink);font-size:12px;outline:none}
+html.light .chatIn{background:#f4f9fd}
+.chatChips{display:flex;gap:4px;flex-wrap:wrap;padding:2px 10px 9px}
+.chatCard{border:1px solid var(--line2);border-radius:12px;padding:11px;background:linear-gradient(165deg,rgba(12,36,54,.92),rgba(6,20,32,.95))}
+html.light .chatCard{background:#f7fbff}
+.chatCard .sec{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--cyan);margin:8px 0 3px;font-weight:800}
+.chatCard p{font-size:11.8px;color:var(--ink2);margin:0 0 5px;line-height:1.55}
+.chatMsgUser{align-self:flex-end;max-width:86%;padding:8px 12px;border-radius:13px 13px 4px 13px;background:linear-gradient(120deg,#6d28d9,#0b6d8c);color:#fff;font-size:12px;font-weight:600}
+
+/* ---------- MODALS & TOAST ---------- */
+.modalOv{position:fixed;inset:0;z-index:8900;display:none;place-items:center;padding:16px;background:rgba(2,8,14,.82);backdrop-filter:blur(8px)}
+.modalOv.on{display:grid}
+.devCard{width:min(500px,94vw);border-radius:18px;border:1px solid var(--line2);background:linear-gradient(165deg,#0a2233,#04101c);padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.68)}
+html.light .devCard{background:#ffffff}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);z-index:99500;
+  padding:9px 16px;border-radius:999px;background:rgba(6,24,38,.96);border:1px solid var(--cyan);color:#e0f2fe;
+  font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ==================== 0. BACKGROUND 3D BUMI NYATA REALISTIS ==================== -->
+<div id="bgEarthContainer">
+  <div id="bgEarthCanvas" class="earth-interactive" title="Geser untuk memutar Bumi 3D • Scroll untuk Zoom In/Out"></div>
+</div>
+<div class="gridbg"></div>
+
+<!-- FLOATING HUD KONTROL BUMI 3D BACKGROUND -->
+<div id="earthHud">
+  <span class="ehDot"></span>
+  <span style="color:#67e8f9;font-weight:800">BUMI 3D:</span>
+  <button type="button" class="ehBtn" onclick="zoomActiveEarth(-6)" title="Zoom In (+)">+</button>
+  <button type="button" class="ehBtn" onclick="zoomActiveEarth(6)" title="Zoom Out (-)">&minus;</button>
+  <button type="button" class="ehBtn amber" onclick="resetActiveEarth()" title="Reset Orbit Bumi 3D">&#10226;</button>
+  <button type="button" id="btnToggleFreeEarthBg" class="ehBtn wide" onclick="toggleBackgroundEarthFreeMode()">&#127758; Eksplorasi Penuh</button>
+</div>
+
+<!-- ==================== 1. LOADING SCREEN FULLSCREEN DENGAN 3D BUMI NYATA ==================== -->
+<div id="bootOv" role="dialog" aria-label="Memuat HLP Project Summaries Command Centre">
+  <div id="loadingEarthCanvas" class="earth-interactive" title="Geser untuk memutar Bumi 3D • Scroll untuk Zoom In/Out"></div>
+  <div class="bootVeil"></div>
+
+  <div class="bootTop">
+    <div class="bootBadge">
+      <span class="ehDot"></span>
+      <span>THREE.JS REALISTIC EARTH ENGINE &bull; TUJUH BUKIT (-8,60&deg; LS, 114,06&deg; BT)</span>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="ssBtn cyan" onclick="zoomEarthInstance(bootEarthObj,-6)">+ Zoom</button>
+      <button type="button" class="ssBtn" onclick="zoomEarthInstance(bootEarthObj,6)">&minus; Zoom</button>
+      <button type="button" class="ssBtn amber" onclick="resetEarthInstance(bootEarthObj)">&#10226; Reset</button>
+    </div>
+  </div>
+
+  <div class="bootIn">
+    <div class="bootKicker">PT BUMI SUKSESINDO &bull; PT CIPTA HARMONI SELARAS</div>
+    <div class="bootTitle">HLP Project Summaries Command Centre Pro</div>
+    <div class="bootClock" id="bootClock">--:--:--</div>
+    <div class="bootCalPill">
+      <span class="bootDate" id="bootDate">Memuat kalender Masehi…</span>
+      <span style="color:#64748b">|</span>
+      <span class="bootHij" id="bootHij">&#9790; Memuat kalender Hijriyah…</span>
+    </div>
+    <div class="bootBar"><i id="bootBar"></i></div>
+    <div class="bootStatus" id="bootStatus">Menginisialisasi Bumi 3D Nyata &amp; basis data Daily Review…</div>
+  </div>
+
+  <div class="bootActions">
+    <button type="button" id="btnHoldBootScreen" class="ssBtn amber" onclick="toggleHoldBootScreen()">&#9208; Tahan Loading (Eksplorasi 3D)</button>
+    <button type="button" class="ssBtn cyan" onclick="dismissLoadingScreen()">&#9654; Masuk ke Dasbor</button>
+  </div>
+</div>
+
+<!-- ==================== 2. SCREENSAVER 3D BUMI NYATA + ORBIT MODUL + DOA/HIKMAH ==================== -->
+<div id="ssOv" aria-hidden="true">
+  <div id="ssEarthCanvas" class="earth-interactive" title="Geser untuk memutar Bumi 3D • Scroll untuk Zoom In/Out"></div>
+  <div id="ssOrbitLayer"></div>
+  <div id="ssVeil"></div>
+
+  <div class="ssIn">
+    <div class="ssTopBar">
+      <div class="ssBrandBox">
+        <span style="font-size:20px">&#127758;</span>
+        <div>
+          <div style="font-family:var(--mono);font-size:11.5px;font-weight:800;color:#fff">SCREENSAVER 3D — HLP PROJECT SUMMARIES PRO v2.0</div>
+          <div style="font-family:var(--mono);font-size:9.8px;color:#67e8f9">Bumi 3D Nyata &bull; Orbit Modul HLP &bull; Motivasi &amp; Doa</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button type="button" class="ssBtn cyan" onclick="zoomEarthInstance(ssEarthObj,-6)">+ Zoom</button>
+        <button type="button" class="ssBtn" onclick="zoomEarthInstance(ssEarthObj,6)">&minus; Zoom</button>
+        <button type="button" class="ssBtn amber" onclick="resetEarthInstance(ssEarthObj)">&#10226; Reset</button>
+        <button type="button" class="ssBtn rose" id="ssClose">&#9211; Tutup</button>
+      </div>
+    </div>
+
+    <div class="ssCenter">
+      <div class="ssKicker">TUJUH BUKIT HLP C EXTENSION &bull; MODE SIAGA 3D BUMI NYATA</div>
+      <div class="ssSubTitle">PT Bumi Suksesindo &bull; PT Cipta Harmoni Selaras</div>
+      <div class="ssClock" id="ssClock">--:--:--</div>
+      <div class="ssCalPill">
+        <span class="ssDates" id="ssDate">—</span>
+        <span style="color:#64748b">|</span>
+        <span class="ssHij" id="ssHij">&#9790; —</span>
+      </div>
+    </div>
+
+    <div class="ssQuote" id="ssQuote">
+      <div class="ssQhead">
+        <div class="ssCatTabs" id="ssCatTabs">
+          <button type="button" class="ssCatBtn on" data-wcat="all">&#10024; Semua</button>
+          <button type="button" class="ssCatBtn" data-wcat="doa">&#129330; Doa</button>
+          <button type="button" class="ssCatBtn" data-wcat="hikmah">&#128214; Hikmah</button>
+          <button type="button" class="ssCatBtn" data-wcat="motivasi">&#127775; Motivasi</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px">
+          <button type="button" class="ssBtn" id="ssSpeak" style="background:#059669;border-color:#34d399;padding:4px 9px">&#128266; Dengarkan</button>
+          <button type="button" class="ssBtn" id="ssPrev" style="padding:4px 8px">&#9664;</button>
+          <span id="ssCounter" style="color:#fbbf24;font-weight:800;padding:0 3px">1/7</span>
+          <button type="button" class="ssBtn" id="ssNext" style="padding:4px 8px">&#9654;</button>
+          <button type="button" class="ssBtn" id="ssPause" style="padding:4px 9px">Jeda</button>
+        </div>
+      </div>
+      <div class="ssQtag" id="ssQtag">MOTIVASI</div>
+      <div class="ssQar" id="ssQar" style="display:none"></div>
+      <div class="ssQlatin" id="ssQlatin" style="display:none"></div>
+      <div class="ssQtext" id="ssQtext">—</div>
+      <div class="ssQsrc" id="ssQsrc">—</div>
+      <div class="ssBar"><i id="ssBar"></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APPLICATION SHELL ==================== -->
+<div id="appShell">
+
+  <!-- TOP HEADER -->
+  <header class="top">
+    <div class="topin">
+      <div class="brand">
+        <div class="blogo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18L9 9l5 6 4-8 3 11H3z"/><circle cx="18" cy="5" r="2" fill="currentColor"/></svg>
+        </div>
+        <div>
+          <div class="bname">HLP PROJECT SUMMARIES <span class="grad">PRO v2.0</span></div>
+          <div class="bsub">Daily Review Closure DAM 6A &amp; DAM 5 &bull; 04–10 Des 2026 &bull; Tujuh Bukit</div>
+        </div>
+      </div>
+      <div class="topsp"></div>
+      <span class="chip"><span class="dot"></span>ONGOING &bull; PAD C EXT. STAGE 1</span>
+      <button class="tbtn" id="btnTheme" type="button" title="Ganti Mode Gelap / Terang (L)">&#9788; Tema</button>
+      <button class="tbtn" id="btnFont" type="button" title="Perbesar Ukuran Teks">A+ <span id="fontLbl" class="mono" style="color:var(--cyan)">100%</span></button>
+      <button class="tbtn" id="btnFs" type="button" title="Layar Penuh (F)">&#9974; Layar Penuh</button>
+      <button class="tbtn" id="btnSs" type="button" title="Screensaver 3D Bumi (S)">&#127758; Screensaver 3D</button>
+      <button class="tbtn prim" id="btnWordTop" type="button">&#128196; Ekspor Word</button>
+      <button class="tbtn" id="btnDev" type="button">&#128187; Programmer</button>
+      <div id="hClock"><b>--:--:--</b><i>Memuat waktu WIB &amp; Hijriyah…</i></div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav" aria-label="Navigasi Topik HLP">
+    <div class="navin" id="navTabs">
+      <button class="nb on" data-tab="dash" type="button"><span class="num">01</span>Dasbor Eksekutif</button>
+      <button class="nb" data-tab="cond" type="button"><span class="num">02</span>Condition DAM 6A &amp; 5</button>
+      <button class="nb" data-tab="dam6a" type="button"><span class="num">03</span>Pad C Ext. DAM 6A</button>
+      <button class="nb" data-tab="dam5" type="button"><span class="num">04</span>Pad C Ext. DAM 5</button>
+      <button class="nb" data-tab="quarry" type="button"><span class="num">05</span>Bank Soil &amp; Quarry</button>
+      <button class="nb" data-tab="mat" type="button"><span class="num">06</span>Database Material Movement</button>
+      <button class="nb" data-tab="elv" type="button"><span class="num">07</span>Monitoring Elevasi</button>
+      <button class="nb" data-tab="cuaca" type="button"><span class="num">08</span>Cuaca &amp; Radar Windy<span class="badge"></span></button>
+      <button class="nb" data-tab="word" type="button"><span class="num">09</span>Pusat Ekspor Word</button>
+      <button class="nb" data-tab="chat" type="button"><span class="num">10</span>Chatbot Pintar AI</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="wrap">
+
+    <!-- TAB 01: DASBOR EKSEKUTIF -->
+    <section class="tab on" id="tab-dash">
+      <div class="hero">
+        <div class="heroIn">
+          <div class="heroL">
+            <div class="heroLead">
+              <span class="pill t">PT BUMI SUKSESINDO &bull; MERDEKA COPPER GOLD</span>
+              <span class="pill c">PT CIPTA HARMONI SELARAS (CHS)</span>
+              <span class="pill a">PERIODE: 04 – 10 DESEMBER 2026</span>
+            </div>
+            <p class="heroS">Ringkasan eksekutif progres konstruksi penghapusan fungsi <b>Bendungan No. 6A</b> dan <b>Bendungan No. 5</b> dalam paket pekerjaan tanah <b>Heap Leach Pad C Extension Stage 1</b>, Tujuh Bukit, Banyuwangi, Jawa Timur.</p>
+            <div class="heroClock">
+              <div class="heroTime" id="heroTime">--:--:--</div>
+              <div class="heroDates">
+                <b id="heroDate">—</b>
+                <span id="heroHij">&#9790; —</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:230px">
+            <button class="tbtn prim" onclick="exportPackage('01')" type="button">&#128196; Ekspor Word Dasbor (Tab 01)</button>
+            <button class="tbtn" onclick="exportFull()" type="button">&#128218; Ekspor Laporan Lengkap (Semua Tab)</button>
+            <button class="tbtn" onclick="switchTab('cuaca')" type="button">&#127783; Buka Radar Cuaca Windy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="h2"><span>Metrik Utama HLP Project Summaries</span><span class="tag">KPI HARIAN 10 DES 2026</span><span class="ln"></span></div>
+      <div class="grid g4" id="dashKpi"></div>
+
+      <div class="grid g2" style="margin-top:12px">
+        <div class="card">
+          <h3><span class="ic">01</span>Progres Fisik &amp; Volume Utama (Grafik Interaktif)</h3>
+          <div id="dashChartProg"></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic">02</span>Distribusi Pergerakan Material Zone C (Sep – 10 Des 2026)</h3>
+          <div id="dashChartMat"></div>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:12px">
+        <div class="card">
+          <h3><span class="ic">PEN</span>Penjelasan Teknis &amp; Metrik Penjelasan</h3>
+          <div id="dashPen"></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic">RIS</span>Risalah Teknis, Saran Teknis &amp; Kesimpulan</h3>
+          <div id="dashRisSaranKes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 02: CONDITION DAM 6A & DAM 5 -->
+    <section class="tab" id="tab-cond">
+      <div class="h2"><span>Condition DAM 6A &amp; DAM 5 — Pad C Extension (Earthwork Package)</span><span class="tag">SLIDE 2 &amp; 3</span><span class="ln"></span>
+        <button class="tbtn prim" onclick="exportPackage('02')" type="button">&#128196; Ekspor Word Tab Ini</button>
+      </div>
+      <p class="lead">Status umum pekerjaan tanah pada area DAM 6A dan DAM 5 periode 04–10 Desember 2026 beserta matriks indikator operasional (Ongoing, Delay, Operational Disrupt).</p>
+      <div id="body-cond"></div>
+    </section>
+
+    <!-- TAB 03: PAD C EXTENSION DAM 6A -->
+    <section class="tab" id="tab-dam6a">
+      <div class="h2"><span>Pad C Extension DAM 6A &amp; Dam 6A Clean Up</span><span class="tag">SLIDE 4 – 6 &bull; ELV +38,254 MDPL</span><span class="ln"></span>
+        <button class="tbtn prim" onclick="exportPackage('03')" type="button">&#128196; Ekspor Word Tab Ini</button>
+      </div>
+      <p class="lead">Pemetaan aktivitas lapangan DAM 6A tanggal 10 Desember 2026: pemuatan material Zone C, pemisahan material tidak layak (unsuitable), pengikisan pasca-hujan (scraping after rain), pembangunan underdrainage, dan pembersihan zona 1–9.</p>
+      <div id="body-dam6a"></div>
+    </section>
+
+    <!-- TAB 04: PAD C EXTENSION DAM 5 -->
+    <section class="tab" id="tab-dam5">
+      <div class="h2"><span>Pad C Extension DAM 5 &amp; Dam 5 Clean Up</span><span class="tag">SLIDE 7 – 9 &bull; ELV +24,606 MDPL</span><span class="ln"></span>
+        <button class="tbtn prim" onclick="exportPackage('04')" type="button">&#128196; Ekspor Word Tab Ini</button>
+      </div>
+      <p class="lead">Evaluasi pembersihan lumpur dan material tidak layak DAM 5 (176.556 m&sup3; dari 435.257 m&sup3; = 41%), pengeringan sump sementara (temporary sump dewatering), konstruksi underdrainage, dan timbunan Zone C.</p>
+      <div id="body-dam5"></div>
+    </section>
+
+    <!-- TAB 05: BANK SOIL & QUARRY AREA -->
+    <section class="tab" id="tab-quarry">
+      <div class="h2"><span>Bank Soil and Quarry Area — Manajemen Disposal &amp; Land Clearing</span><span class="tag">SLIDE 10 &bull; ZONA 1 – 4</span><span class="ln"></span>
+        <button class="tbtn prim" onclick="exportPackage('05')" type="button">&#128196; Ekspor Word Tab Ini</button>
+      </div>
+      <p class="lead">Pengelolaan area timbunan buangan (disposal) dan pembersihan lahan (land clearing) per 10 Desember 2026 untuk memisahkan tanah pucuk (soil), lumpur DAM 5 (mud), dan material tidak layak (unsuitable).</p>
+      <div id="body-quarry"></div>
+    </section>
+
+    <!-- TAB 06: DATABASE MATERIAL MOVEMENT -->
+    <section class="tab" id="tab-mat">
+      <div class="h2"><span>Database Material Movement — Zone C Day Shift &amp; Night Shift</span><span class="tag">SLIDE 11 &bull; TOTAL 635.791 M&sup3;</span><span class="ln"></span>
+        <button class="tbtn prim" onclick="exportPackage('06')" type="button">&#128196; Ekspor Word Tab Ini</button>
+      </div>
+      <p class="lead">Rekapitulasi ritase, faktor pengali (multiplier), dan volume penyesuaian material Zone C pada Day Shift (DS) dan Night Shift (NS) dari 01 September hingga 10 Desember 2026.</p>
+      <div id="body-mat"></div>
+    </section>
+
+    <!-- TAB 07: MONITORING ELEVASI EMBANKMENT -->
+    <section class="tab" id="tab-elv">
+      <div class="h2"><span>Database Monitoring Elevasi Embankments — DAM 6 Stage 1</span><span class="tag">SLIDE 12 &bull; LAYER 01 – 80</span><span class="ln"></span>
+        <button class="tbtn prim" onclick="exportPackage('07')" type="button">&#128196; Ekspor Word Tab Ini</button>
+      </div>
+      <p class="lead">Pemantauan kenaikan elevasi rata-rata lapisan timbunan DAM 6 (Heap Leach PAD C Ext. Stage 1) dari Layer 1–18 (September 2026) hingga Layer 74–80 (10 Desember 2026).</p>
+      <div id="body-elv"></div>
+    </section>
+
+    <!-- TAB 08: CUACA & RADAR WINDY -->
+    <section class="tab" id="tab-cuaca">
+      <div class="h2"><span>Informasi Cuaca &amp; Radar Peta Windy — Tujuh Bukit, Banyuwangi</span><span class="tag">RADAR &amp; EVALUASI HIDROLOGI</span><span class="ln"></span>
+        <button class="tbtn prim" onclick="exportPackage('08')" type="button">&#128196; Ekspor Word Tab Cuaca</button>
+      </div>
+      <p class="lead">Pemantauan cuaca waktu-nyata dari peta satelit/radar <b>Windy.com</b> pada koordinat proyek <b>8,5985&deg; LS &ndash; 114,0585&deg; BT</b> (Sumberagung, Pesanggaran, Banyuwangi) untuk mengendalikan risiko <i>scraping after rain</i>, dewatering DAM 5, dan kadar air timbunan Zone C.</p>
+
+      <div class="wxRow">
+        <div class="card">
+          <h3><span class="ic">&#127783;</span>Peta Interaktif Windy.com (Live Radar &amp; Angin)</h3>
+          <div class="windyTool">
+            <button class="on" data-windy="rain" type="button">&#127783; Hujan (Rain)</button>
+            <button data-windy="radar" type="button">&#128225; Radar Cuaca</button>
+            <button data-windy="wind" type="button">&#127788; Angin (Wind)</button>
+            <button data-windy="clouds" type="button">&#9729; Awan (Clouds)</button>
+            <button data-windy="temp" type="button">&#127777; Suhu (Temp)</button>
+          </div>
+          <div class="windyBox" id="windyBox">
+            <iframe title="Radar Cuaca Windy Tujuh Bukit" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km%2Fh&zoom=11&overlay=rain&product=ecmwf&level=surface&lat=-8.5985&lon=114.0585&detailLat=-8.5985&detailLon=114.0585&marker=true&message=true" style="width:100%;height:100%;min-height:390px;border:0" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="mut" style="font-size:10.5px;margin-top:7px">Sumber peta: <a href="https://www.windy.com/-8.599/114.059?rain,-8.599,114.059,11" target="_blank" rel="noopener" style="color:var(--cyan)">Windy.com (ECMWF Model) &#8599;</a> &bull; Koordinat: -8.5985, 114.0585</div>
+        </div>
+
+        <div class="card">
+          <h3><span class="ic">&#9728;</span>Metrik Cuaca Lokal &amp; Prakiraan Curah Hujan Harian</h3>
+          <div id="wxLivePanel">Memuat data cuaca Tujuh Bukit…</div>
+        </div>
+      </div>
+
+      <div id="body-cuaca" style="margin-top:12px"></div>
+    </section>
+
+    <!-- TAB 09: PUSAT EKSPOR WORD -->
+    <section class="tab" id="tab-word">
+      <div class="h2"><span>Pusat Ekspor Laporan Microsoft Word (.doc) Tiap Topik &amp; Gabungan</span><span class="tag">8 PAKET TOPIK + LAPORAN LENGKAP</span><span class="ln"></span>
+        <button class="tbtn prim" onclick="exportFull()" type="button">&#128218; Unduh Laporan Lengkap Gabungan</button>
+      </div>
+      <p class="lead">Setiap paket laporan Word disusun dengan latar putih bersih siap cetak, tabel metrik lengkap, grafik visual resolusi tinggi, Penjelasan Teknis, Risalah Teknis, Saran Teknis, Kesimpulan, serta stempel waktu Masehi &amp; Hijriyah.</p>
+      <div class="grid g3" id="wordCards"></div>
+    </section>
+
+    <!-- TAB 10: CHATBOT PINTAR AI -->
+    <section class="tab" id="tab-chat">
+      <div class="h2"><span>Chatbot Pintar HLP Project Summaries AI</span><span class="tag">ANALISIS DETAIL &bull; GRAFIK &bull; WIKIPEDIA &amp; AI LINKS</span><span class="ln"></span></div>
+      <p class="lead">Tanyakan detail teknis mengenai DAM 6A, DAM 5, volume Zone C, elevasi embankment, underdrainage, bank soil, maupun kondisi cuaca. Jawaban mencakup visual grafik, ekspor Word langsung, serta tautan verifikasi Wikipedia, Google, Scholar, ChatGPT, Gemini, Claude, dan Perplexity.</p>
+      <div class="grid g23">
+        <div class="card" style="display:flex;flex-direction:column;min-height:540px">
+          <h3><span class="ic">AI</span>Asisten Teknis HLP Project Summaries</h3>
+          <div class="chatWrap" style="display:flex;flex-direction:column;flex:1">
+            <div class="chatLog"></div>
+            <div class="chatInRow">
+              <input class="chatIn" type="text" placeholder="Tanyakan tentang DAM 6A, DAM 5, Zone C 635.791 m&sup3;, elevasi 39,58 mdpl, atau cuaca Windy…" />
+              <button class="tbtn prim chatSend" type="button">Kirim</button>
+            </div>
+            <div class="chatChips"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3><span class="ic">&#128214;</span>Topik Pembahasan Cepat (Klik untuk Penjelasan Detail)</h3>
+          <div id="chatTopics"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ==================== FLOATING CHATBOT OVERLAY ==================== -->
+<div id="chatOv" aria-hidden="true">
+  <div class="chatHead">
+    <div style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(140deg,#7c3aed,#0ea5e9);color:#fff;font-weight:900;font-size:11px">AI</div>
+    <div><b style="font-size:12px">Asisten Pintar HLP AI</b><div class="mut" style="font-size:9.5px">Detail &bull; Grafik &bull; Word &bull; Wikipedia/Google/AI</div></div>
+    <div style="margin-left:auto;display:flex;gap:5px">
+      <button class="tbtn" id="chatClearBtn" type="button" style="padding:4px 8px;font-size:10px">Bersihkan</button>
+      <button class="tbtn" id="chatCloseBtn" type="button" style="padding:4px 8px;font-size:10px">&#10005;</button>
+    </div>
+  </div>
+  <div class="chatWrap" style="display:flex;flex-direction:column;flex:1;min-height:0">
+    <div class="chatLog"></div>
+    <div class="chatInRow">
+      <input class="chatIn" type="text" placeholder="Tanya apa saja tentang proyek HLP…" />
+      <button class="tbtn prim chatSend" type="button">Kirim</button>
+    </div>
+    <div class="chatChips"></div>
+  </div>
+</div>
+
+<!-- ==================== FLOATING DOCK ==================== -->
+<div id="fabDock">
+  <div class="fabRow">
+    <button class="fabBtnRound" id="ssFab" type="button" title="Buka Screensaver 3D Bumi (S)">&#127758;</button>
+    <button class="fabBtnRound" id="ssCfgFab" type="button" title="Pengaturan Timer Auto Screensaver 3D">&#9881;</button>
+    <button class="fabBtnRound" id="musicFab" type="button" title="Audio Ambient Kontrol">&#9835;</button>
+    <button class="fabBtnRound" id="chatFab" type="button" title="Buka Chatbot Pintar AI">&#129302;<span class="cnt" id="chatFabCnt">0</span></button>
+  </div>
+  <button id="fabToggle" type="button" title="Sembunyikan / Tampilkan Tombol">&#9660;</button>
+</div>
+
+<!-- ==================== PROGRAMMER MODAL ==================== -->
+<div id="devOv" class="modalOv" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="devCard">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <div>
+        <span class="pill c">ENGINEER &amp; DEVELOPER</span>
+        <h3 style="margin:6px 0 2px;font-size:17px">Ir. Mohamad Hartadi — Geotechnical &amp; Software Engineer</h3>
+        <div class="mut" style="font-size:11px">HLP Project Summaries Command Centre Pro v2.0 &bull; Tujuh Bukit Project</div>
+      </div>
+      <button class="tbtn" id="devClose" type="button">&#10005;</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink2);line-height:1.6">Aplikasi ini dikembangkan untuk menyajikan transparansi metrik konstruksi, visualisasi 3D Bumi nyata (Three.js), pemetaan spasial zona DAM 6A dan DAM 5, integrasi cuaca radar Windy, serta otomasi pelaporan Microsoft Word berbasis data lapangan PT Bumi Suksesindo &amp; PT Cipta Harmoni Selaras.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <a href="https://www.google.com/search?q=Tujuh+Bukit+Bumi+Suksesindo" target="_blank" rel="noopener" class="tbtn">Referensi Tujuh Bukit &#8599;</a>
+      <a href="https://id.wikipedia.org/wiki/Pelindian_tumpukan" target="_blank" rel="noopener" class="tbtn">Wikipedia Heap Leach &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SCREENSAVER SETTINGS MODAL ==================== -->
+<div id="ssCfgOv" class="modalOv" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="devCard" style="max-width:390px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <h3 style="margin:0;font-size:15px;color:var(--cyan);font-family:var(--mono)">&#127758; Pengaturan Screensaver 3D</h3>
+      <button class="tbtn" onclick="$('#ssCfgOv').classList.remove('on')" type="button">&#10005;</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px">
+      <span class="mono" style="font-size:12px;font-weight:700">Auto Screensaver Idle</span>
+      <input type="checkbox" id="autoScChk" checked style="width:18px;height:18px;accent-color:#10b981;cursor:pointer" />
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin-bottom:12px">
+      <span class="mono" style="font-size:12px">Waktu Idle (Menit):</span>
+      <input type="number" id="idleMinInp" min="1" max="60" value="5" style="width:74px;padding:6px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);text-align:center;font-weight:800" />
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button type="button" class="tbtn prim" id="btnSaveSsCfg" style="justify-content:center">Simpan Konfigurasi</button>
+      <button type="button" class="tbtn" onclick="$('#ssCfgOv').classList.remove('on');ssOpen();" style="justify-content:center">&#9654; Uji Screensaver 3D Sekarang</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=(n,d=0)=>Number(n).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+function toast(msg){const t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('on');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('on'),2600);}
+
+/* ============================================================
+   1. MESIN 3D BUMI NYATA REALISTIS (THREE.JS r128 + MULTI-FALLBACK)
+   ============================================================ */
+let bootEarthObj = null, bgEarthObj = null, ssEarthObj = null;
+let holdBootFlag = false, bootReadyFlag = false;
+
+const EARTH_TEX = {
+  day: [
+    'https://unpkg.com/three-globe@2.45.5/example/img/earth-blue-marble.jpg',
+    'https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_atmos_2048.jpg'
+  ],
+  bump: ['https://unpkg.com/three-globe@2.45.5/example/img/earth-topology.png'],
+  spec: [
+    'https://unpkg.com/three-globe@2.45.5/example/img/earth-water.png',
+    'https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_specular_2048.jpg'
+  ],
+  clouds: ['https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_clouds_1024.png']
+};
+
+function loadTexChain(urls, onOk){
+  if(!urls || !urls.length) return;
+  const loader = new THREE.TextureLoader();
+  loader.setCrossOrigin('anonymous');
+  loader.load(urls[0], onOk, undefined, ()=>loadTexChain(urls.slice(1), onOk));
+}
+
+function createProceduralEarthTextures(){
+  const w = 1024, h = 512;
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  const g = ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,'#061a36'); g.addColorStop(0.5,'#0b4687'); g.addColorStop(1,'#061a36');
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+
+  function drawLand(pts, color){
+    ctx.beginPath();
+    pts.forEach((p,idx)=>{
+      const x = (p[0]/360 + 0.5)*w, y = (0.5 - p[1]/180)*h;
+      idx ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+    });
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+  }
+  // Eurasia, Afrika, Timur Tengah, Nusantara/Indonesia, Australia, Amerika
+  drawLand([[-10,36],[30,65],[95,70],[160,60],[135,30],[100,5],[70,10],[35,32]],'#1f633e');
+  drawLand([[-16,15],[-5,35],[35,30],[50,10],[35,-30],[15,-33],[8,4]],'#4d6f3c');
+  drawLand([[35,30],[58,22],[52,12],[38,16]],'#9c834f');
+  drawLand([[95,5],[105,-1],[106,-6],[98,1]],'#16a34a');
+  drawLand([[105,-6],[114.5,-8.2],[113.5,-8.9],[106,-7]],'#22c55e');
+  drawLand([[109,2],[118,4],[117,-3.5],[110,-3]],'#15803d');
+  drawLand([[119,-1],[125,-2],[123,-5],[119,-5]],'#16a34a');
+  drawLand([[131,-2],[141,-4],[141,-9],[132,-7]],'#15803d');
+  drawLand([[114,-22],[131,-12],[150,-22],[147,-38],[115,-34]],'#8c5d33');
+  drawLand([[-160,62],[-70,58],[-80,25],[-100,15],[-125,45]],'#27613d');
+  drawLand([[-78,10],[-35,-6],[-58,-38],[-72,-45],[-78,-4]],'#1c6b36');
+
+  const cCv = document.createElement('canvas'); cCv.width = w; cCv.height = h;
+  const cCtx = cCv.getContext('2d');
+  for(let i=0;i<440;i++){
+    const x = Math.random()*w, y = Math.random()*h, r = 14 + Math.random()*52;
+    const cg = cCtx.createRadialGradient(x,y,1,x,y,r);
+    cg.addColorStop(0,'rgba(255,255,255,0.26)');
+    cg.addColorStop(1,'rgba(255,255,255,0)');
+    cCtx.fillStyle = cg;
+    cCtx.beginPath(); cCtx.arc(x,y,r,0,Math.PI*2); cCtx.fill();
+  }
+  return { day: new THREE.CanvasTexture(cv), clouds: new THREE.CanvasTexture(cCv) };
+}
+
+function RealisticEarth3D(container, opts = {}){
+  if(!container || typeof THREE === 'undefined') return null;
+  container.innerHTML = '';
+  const W = Math.max(container.clientWidth || window.innerWidth, 260);
+  const H = Math.max(container.clientHeight || window.innerHeight, 260);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, W/H, 0.1, 3000);
+  const defaultZ = opts.camZ || 56;
+  camera.position.set(0, opts.camY || 1.5, defaultZ);
+
+  let renderer;
+  try{
+    renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'high-performance' });
+  }catch(e){ return null; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(W, H);
+  renderer.setClearColor(0x000000, 0);
+  container.appendChild(renderer.domElement);
+
+  // Pencahayaan Matahari & Atmosfer Realistis
+  scene.add(new THREE.AmbientLight(0xaad4ff, 0.88));
+  const sun = new THREE.DirectionalLight(0xfff6e0, 1.38);
+  sun.position.set(110, 42, 95);
+  scene.add(sun);
+  const rim = new THREE.DirectionalLight(0x38bdf8, 0.65);
+  rim.position.set(-100, -35, -80);
+  scene.add(rim);
+
+  // 2.000 Bintang Kosmik 3D
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = new Float32Array(2000 * 3);
+  for(let i=0;i<2000;i++){
+    const r = 180 + Math.random()*420;
+    const theta = Math.random()*Math.PI*2;
+    const phi = Math.acos(2*Math.random()-1);
+    starPos[i*3]   = r * Math.sin(phi) * Math.cos(theta);
+    starPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+    starPos[i*3+2] = r * Math.cos(phi);
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color:0xe0f2fe, size:0.95, transparent:true, opacity:0.88 }));
+  scene.add(stars);
+
+  const earthGroup = new THREE.Group();
+  scene.add(earthGroup);
+
+  const radius = opts.radius || 21;
+  const proc = createProceduralEarthTextures();
+
+  // Bola Bumi Fotorealistik (Blue Marble + Bump + Specular)
+  const earthMat = new THREE.MeshPhongMaterial({
+    map: proc.day, bumpScale: 0.45, specular: new THREE.Color(0x38bdf8), shininess: 20
+  });
+  earthGroup.add(new THREE.Mesh(new THREE.SphereGeometry(radius, 64, 64), earthMat));
+
+  loadTexChain(EARTH_TEX.day, t => { t.anisotropy = 4; earthMat.map = t; earthMat.needsUpdate = true; });
+  loadTexChain(EARTH_TEX.bump, t => { earthMat.bumpMap = t; earthMat.bumpScale = 0.55; earthMat.needsUpdate = true; });
+  loadTexChain(EARTH_TEX.spec, t => { earthMat.specularMap = t; earthMat.needsUpdate = true; });
+
+  // Lapisan Awan 3D Berotasi
+  const cloudMat = new THREE.MeshPhongMaterial({ map: proc.clouds, transparent:true, opacity:0.86, depthWrite:false });
+  const cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.015, 64, 64), cloudMat);
+  earthGroup.add(cloudMesh);
+  loadTexChain(EARTH_TEX.clouds, t => { cloudMat.map = t; cloudMat.opacity = 0.9; cloudMat.needsUpdate = true; });
+
+  // Glow Atmosfer Fresnel Shader
+  const atmosMat = new THREE.ShaderMaterial({
+    vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'varying vec3 vN; void main(){ float i = pow(0.66 - dot(vN, vec3(0.0,0.0,1.0)), 2.3); gl_FragColor = vec4(0.22,0.72,1.0,1.0) * i * 1.25; }',
+    blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent: true
+  });
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(radius * 1.085, 64, 64), atmosMat));
+
+  // Marker 3D Tujuh Bukit (-8.5985 LS, 114.0585 BT) & Lokasi Referensi
+  const markers = opts.markers || [{ lat:-8.5985, lon:114.0585, color:0xfacc15 }];
+  const pulseRings = [];
+  markers.forEach(mk => {
+    const lat = mk.lat * Math.PI/180, lon = mk.lon * Math.PI/180, rr = radius * 1.022;
+    const px = -rr * Math.cos(lat) * Math.cos(lon);
+    const py =  rr * Math.sin(lat);
+    const pz =  rr * Math.cos(lat) * Math.sin(lon);
+
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(radius * 0.024, 16, 16),
+      new THREE.MeshBasicMaterial({ color: mk.color || 0xfacc15 })
+    );
+    dot.position.set(px, py, pz);
+    earthGroup.add(dot);
+
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(radius * 0.032, radius * 0.048, 28),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent:true, opacity:0.85 })
+    );
+    ring.position.set(px * 1.003, py * 1.003, pz * 1.003);
+    ring.lookAt(0,0,0);
+    earthGroup.add(ring);
+    pulseRings.push(ring);
+  });
+
+  // Orientasi awal menghadap Nusantara / Jawa Timur (Tujuh Bukit)
+  const initRotX = opts.initRotX !== undefined ? opts.initRotX : -0.14;
+  const initRotY = opts.initRotY !== undefined ? opts.initRotY : -0.42;
+
+  const api = {
+    raf: 0, running: false, renderer, camera, earthGroup, cloudMesh,
+    targetZ: defaultZ, currentZ: defaultZ, defaultZ,
+    minZ: opts.minZ || 28, maxZ: opts.maxZ || 125,
+    targetRotX: initRotX, targetRotY: initRotY,
+    isDragging: false, prevX: 0, prevY: 0, pinchDist: 0,
+    zoomBy(delta){ api.targetZ = Math.max(api.minZ, Math.min(api.maxZ, api.targetZ + delta)); },
+    resetView(){ api.targetZ = api.defaultZ; api.targetRotX = initRotX; api.targetRotY = initRotY; },
+    resize(){
+      const nw = Math.max(container.clientWidth || window.innerWidth, 260);
+      const nh = Math.max(container.clientHeight || window.innerHeight, 260);
+      camera.aspect = nw/nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh);
+    },
+    loop(){
+      if(api.running) return;
+      api.running = true;
+      let t = 0;
+      const tick = () => {
+        if(!api.running) return;
+        t += 0.04;
+        if(!api.isDragging) api.targetRotY += (opts.earthSpeed || 0.0011);
+        cloudMesh.rotation.y += (opts.cloudSpeed || 0.0007);
+        stars.rotation.y += 0.00015;
+        pulseRings.forEach(rg => {
+          const s = 1 + 0.35 * Math.sin(t);
+          rg.scale.set(s, s, 1);
+        });
+        earthGroup.rotation.y += (api.targetRotY - earthGroup.rotation.y) * 0.12;
+        earthGroup.rotation.x += (api.targetRotX - earthGroup.rotation.x) * 0.12;
+        api.currentZ += (api.targetZ - api.currentZ) * 0.12;
+        camera.position.z = api.currentZ;
+        renderer.render(scene, camera);
+        api.raf = requestAnimationFrame(tick);
+      };
+      tick();
+    },
+    stop(){ api.running = false; cancelAnimationFrame(api.raf); }
+  };
+
+  // Kontrol Drag Mouse & Touch + Pinch/Wheel Zoom
+  const dom = renderer.domElement;
+  dom.addEventListener('mousedown', e => { api.isDragging = true; api.prevX = e.clientX; api.prevY = e.clientY; });
+  window.addEventListener('mousemove', e => {
+    if(!api.isDragging) return;
+    api.targetRotY += (e.clientX - api.prevX) * 0.0065;
+    api.targetRotX = Math.max(-1.2, Math.min(1.2, api.targetRotX + (e.clientY - api.prevY) * 0.0065));
+    api.prevX = e.clientX; api.prevY = e.clientY;
+  });
+  window.addEventListener('mouseup', () => { api.isDragging = false; });
+  dom.addEventListener('wheel', e => { e.preventDefault(); api.zoomBy(e.deltaY * 0.04); }, { passive:false });
+  dom.addEventListener('touchstart', e => {
+    if(e.touches.length === 1){ api.isDragging = true; api.prevX = e.touches[0].clientX; api.prevY = e.touches[0].clientY; }
+    else if(e.touches.length === 2){ api.isDragging = false; api.pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }
+  }, { passive:true });
+  dom.addEventListener('touchmove', e => {
+    if(e.touches.length === 1 && api.isDragging){
+      api.targetRotY += (e.touches[0].clientX - api.prevX) * 0.0065;
+      api.targetRotX = Math.max(-1.2, Math.min(1.2, api.targetRotX + (e.touches[0].clientY - api.prevY) * 0.0065));
+      api.prevX = e.touches[0].clientX; api.prevY = e.touches[0].clientY;
+    } else if(e.touches.length === 2 && api.pinchDist > 0){
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      api.zoomBy((api.pinchDist - d) * 0.14);
+      api.pinchDist = d;
+    }
+  }, { passive:true });
+  dom.addEventListener('touchend', () => { api.isDragging = false; api.pinchDist = 0; });
+
+  return api;
+}
+
+function zoomEarthInstance(inst, delta){ if(inst) inst.zoomBy(delta); }
+function resetEarthInstance(inst){ if(inst) inst.resetView(); }
+function getActiveEarthInstance(){
+  const boot = $('#bootOv');
+  if(boot && !boot.classList.contains('gone')) return bootEarthObj;
+  const ss = $('#ssOv');
+  if(ss && ss.classList.contains('on')) return ssEarthObj;
+  return bgEarthObj;
+}
+function zoomActiveEarth(delta){ zoomEarthInstance(getActiveEarthInstance(), delta); }
+function resetActiveEarth(){ resetEarthInstance(getActiveEarthInstance()); }
+
+function toggleBackgroundEarthFreeMode(){
+  const shell = $('#appShell');
+  const bg = $('#bgEarthContainer');
+  const btn = $('#btnToggleFreeEarthBg');
+  const isFree = shell.classList.toggle('earth-free-view');
+  if(isFree){
+    bg.classList.add('full-view');
+    btn.innerHTML = '&#128202; Tampilkan Dasbor';
+    toast('Mode Eksplorasi Bumi 3D Penuh aktif — Geser & Scroll untuk memutar');
+  }else{
+    bg.classList.remove('full-view');
+    btn.innerHTML = '&#127758; Eksplorasi Penuh';
+  }
+}
+
+function toggleHoldBootScreen(){
+  holdBootFlag = !holdBootFlag;
+  const btn = $('#btnHoldBootScreen');
+  if(btn) btn.innerHTML = holdBootFlag ? '&#9654; Lanjutkan Masuk' : '&#9208; Tahan Loading (Eksplorasi 3D)';
+  if(!holdBootFlag && bootReadyFlag) dismissLoadingScreen();
+}
+
+function dismissLoadingScreen(){
+  const el = $('#bootOv');
+  if(el && !el.classList.contains('gone')){
+    el.classList.add('gone');
+    setTimeout(()=>{ if(bootEarthObj) bootEarthObj.stop(); }, 650);
+  }
+}
+
+window.addEventListener('resize', () => {
+  [bootEarthObj, bgEarthObj, ssEarthObj].forEach(inst => { if(inst) inst.resize(); });
+});
+
+/* ============================================================
+   2. BASIS DATA DAILY REVIEW (04–10 DESEMBER 2026)
+   ============================================================ */
+const MAT_DS = [
+  {date:'01-30 Sep 2026',shift:'DS',load:'DAM 6',dump:'DAM 6',ritase:3745,mult:2.455,vol:49434,mat:'ZONE C'},
+  {date:'01-31 Okt 2026',shift:'DS',load:'DAM 6',dump:'DAM 6',ritase:13510,mult:10.586,vol:178332,mat:'ZONE C'},
+  {date:'01-30 Nov 2026',shift:'DS',load:'DAM 6',dump:'DAM 6',ritase:2688,mult:5.626,vol:35852,mat:'ZONE C'},
+  {date:'01-10 Des 2026',shift:'DS',load:'EXT PAD C STAGE 1',dump:'DAM 5',ritase:1825,mult:1.439,vol:23892,mat:'ZONE C'}
+];
+const MAT_NS = [
+  {date:'01-30 Sep 2026',shift:'NS',load:'DAM 6',dump:'DAM 6',ritase:4371,mult:2.178,vol:57697,mat:'ZONE C'},
+  {date:'01-31 Okt 2026',shift:'NS',load:'DAM 6',dump:'DAM 6',ritase:13944,mult:10.864,vol:184061,mat:'ZONE C'},
+  {date:'01-30 Nov 2026',shift:'NS',load:'DAM 6',dump:'DAM 6',ritase:6386,mult:4.740,vol:84452,mat:'ZONE C'},
+  {date:'01-10 Des 2026',shift:'NS',load:'EXT PAD C STAGE 1',dump:'DAM 5',ritase:1672,mult:1.096,vol:22070,mat:'ZONE C'}
+];
+const ELV_DATA = [
+  {date:'01-30 Sep 2026',layer:'01 - 18',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:27.524,delta:0},
+  {date:'01-31 Okt 2026',layer:'19 - 47',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:34.668,delta:7.144},
+  {date:'01-30 Nov 2026',layer:'48 - 73',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:37.470,delta:2.802},
+  {date:'01-10 Des 2026',layer:'74 - 80',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:39.580,delta:2.110}
+];
+
+const TOPICS = [
+{
+  id:'01', slug:'Ringkasan_Eksekutif_HLP', tag:'SLIDE 1–12',
+  t:'Ringkasan Eksekutif HLP Project Summaries (04–10 Des 2026)',
+  d:'Ikhtisar menyeluruh progres konstruksi penghapusan fungsi Bendungan No. 6A dan Bendungan No. 5 pada perluasan Heap Leach Pad C Extension Stage 1.',
+  kpis:[
+    {l:'Total Zone C Movement',v:'635.791',u:'m³',d:'48.141 ritase (Sep–10 Des)',c:'#10b981'},
+    {l:'Progres Underdrainage',v:'37,4',u:'%',d:'2.649 m dari 7.075 m',c:'#38bdf8'},
+    {l:'Cleanup Lumpur DAM 5',v:'40,6',u:'%',d:'176.556 dari 435.257 m³',c:'#f59e0b'},
+    {l:'Elevasi Terkini DAM 6',v:'39,58',u:'mdpl',d:'Layer 74–80 (10 Des 2026)',c:'#a78bfa'}
+  ],
+  pen:[
+    'Laporan Daily Review periode 04 hingga 10 Desember 2026 merangkum progres paket pekerjaan tanah (Earthwork Package) pada perluasan Heap Leach Pad C Extension Stage 1 di Tujuh Bukit, Banyuwangi, yang dilaksanakan oleh PT Cipta Harmoni Selaras (CHS) untuk PT Bumi Suksesindo (Merdeka Copper Gold).',
+    'Kegiatan utama meliputi pengupasan tanah pucuk (topsoil), pemuatan material tidak layak (unsuitable) dan lumpur dasar cekungan, pemasangan sistem drainase bawah permukaan (underdrainage) sepanjang 2.649 m dari rencana 7.075 m (37,4%), pembuatan saluran terbuka pemutus tangkapan air sementara (temporary catchment breaker open drainage), serta penimbunan dan pemadatan material struktural Zone C hingga elevasi +39,58 mdpl di DAM 6 dan +24,606 mdpl di DAM 5.',
+    'Secara akumulatif sejak 01 September hingga 10 Desember 2026, total pergerakan material Zone C mencapai 635.791 m³ dengan 48.141 ritase, di mana pada periode awal Desember (01–10 Des 2026) fokus penghamparan Zone C mulai beralih dari DAM 6 menuju DAM 5.'
+  ],
+  met:[
+    {l:'Periode laporan',v:'04 s/d 10 Desember 2026'},
+    {l:'Total volume Zone C (Sep–10 Des)',v:'635.791 m³ (48.141 ritase)'},
+    {l:'Volume Zone C Day Shift (DS)',v:'287.510 m³ (21.768 ritase)'},
+    {l:'Volume Zone C Night Shift (NS)',v:'348.281 m³ (26.373 ritase)'},
+    {l:'Panjang underdrainage terpasang',v:'2.649 m dari 7.075 m (37,4%)'},
+    {l:'Cleanup lumpur & unsuitable DAM 5',v:'176.556 m³ dari 435.257 m³ (40,6%)'},
+    {l:'Elevasi rata-rata DAM 6 (Layer 74–80)',v:'39,58 mdpl (rata-rata bulanan 34,810 mdpl)'},
+    {l:'Elevasi kerja lapangan DAM 6A / DAM 5',v:'+38,254 mdpl / +24,606 mdpl'}
+  ],
+  ris:'Progres konstruksi fisik pada kedua bendungan berjalan aktif dengan status Ongoing, namun menghadapi tantangan operasional berupa tingginya volume lumpur jenuh air di DAM 5 (masih tersisa 59,4% atau 258.701 m³) serta gangguan cuaca hujan yang menuntut tindakan scraping after rain sebelum penghamparan lapisan Zone C berikutnya.',
+  saran:[
+    'Prioritaskan penyelesaian sisa 4.426 m jaringan underdrainage sebelum elevasi timbunan meningkat lebih lanjut agar tekanan air pori dasar cekungan terdrainase sempurna.',
+    'Percepat pemompaan sump dewatering dan pengangkutan lumpur DAM 5 dengan menambah armada angkut menuju zona dumping lumpur di Bank Soil & Quarry Area.',
+    'Terapkan protokol inspeksi pasca-hujan (scraping after rain) secara ketat dan dokumentasikan elevasi serta kepadatan tiap layer sebelum penimbunan berikutnya.'
+  ],
+  kes:'Pekerjaan Pad C Extension Stage 1 menunjukkan capaian volume Zone C sebesar 635.791 m³ dan elevasi DAM 6 mencapai 39,58 mdpl. Keberhasilan tahap berikutnya bergantung pada percepatan pembersihan sisa 59,4% lumpur DAM 5 dan penyelesaian 62,6% sisa jaringan underdrainage.',
+  chart:{type:'bars',title:'Persentase Capaian Konstruksi Utama per 10 Desember 2026 (%)',unit:'%',rows:[
+    {l:'Underdrainage (2.649/7.075 m)',v:37.4,c:'#0891b2'},
+    {l:'Cleanup Lumpur DAM 5 (176.556 m³)',v:40.6,c:'#d97706'},
+    {l:'Rasio Volume DS (287.510 m³)',v:45.2,c:'#0f766e'},
+    {l:'Rasio Volume NS (348.281 m³)',v:54.8,c:'#6d28d9'}
+  ]}
+},
+{
+  id:'02', slug:'Condition_DAM_6A_dan_DAM_5', tag:'SLIDE 2 & 3',
+  t:'Condition DAM 6A & DAM 5 — Pad C Extension Earthwork Package',
+  d:'Evaluasi menyeluruh status teknis, pekerjaan drainase terbuka, perimeter bund-walls, dewatering, dan indikator risiko.',
+  kpis:[
+    {l:'Underdrainage Selesai',v:'2.649',u:'m',d:'Dari total 7.075 m (37,4%)',c:'#38bdf8'},
+    {l:'Sisa Underdrainage',v:'4.426',u:'m',d:'Target penyelesaian 62,6%',c:'#f59e0b'},
+    {l:'Status DAM 6A',v:'ONGOING',u:'',d:'Backfill & perimeter bund-wall',c:'#10b981'},
+    {l:'Status DAM 5',v:'ONGOING',u:'',d:'Mud loading, boulder & dewatering',c:'#fb7185'}
+  ],
+  pen:[
+    'Pada paket Pad C Extension Stage 1, kondisi aktual DAM 6A dan DAM 5 memperlihatkan pembagian fase konstruksi yang jelas. Di area DAM 6 / 6A, pekerjaan telah memasuki tahap penimbunan dan pemadatan (backfill and compaction) material Zone C serta penyelesaian tanggul keliling (perimeter bund-walls).',
+    'Di area DAM 5, fokus utama masih berada pada pembersihan dasar cekungan melalui pemuatan lumpur (mud loading), side casting material lunak, pasokan batu boulder (boulder supply) untuk stabilisasi lantai kerja, dan pengeringan aktif (dewatering).',
+    'Untuk melindungi area galian dan timbunan dari limpasan permukaan, tim lapangan telah membangun saluran terbuka pemutus tangkapan air sementara (temporary catchment breaker open drainage) dan menyelesaikan 2.649 m pipa/parit underdrainage dari total rencana 7.075 m (37%).'
+  ],
+  met:[
+    {l:'Panjang underdrainage terpasang',v:'2.649 m'},
+    {l:'Total panjang rencana underdrainage',v:'7.075 m'},
+    {l:'Persentase penyelesaian underdrainage',v:'37,44 % (tertulis 37% di slide)'},
+    {l:'Pekerjaan utama DAM 6A',v:'Cut & slope finishing, backfill Zone C, perimeter bund-walls'},
+    {l:'Pekerjaan utama DAM 5',v:'Mud loading, side casting, boulder supply, dewatering'},
+    {l:'Indikator status proyek',v:'Ongoing (Aktif) — Pemantauan Delay & Operational Disrupt'}
+  ],
+  ris:'Keberadaan tiga kategori indikator pada matriks pemantauan (Ongoing, Delay, Operational Disrupt) menegaskan bahwa meskipun pekerjaan berjalan terus (Ongoing), potensi keterlambatan (Delay) dan gangguan operasi (Operational Disrupt) tetap mengintai apabila kapasitas dewatering dan saluran pemutus limpasan tidak mengimbangi curah hujan lokal.',
+  saran:[
+    'Pertahankan integritas temporary catchment breaker open drainage di sekeliling hulu Pad C agar air hujan tidak masuk ke zona kerja DAM 5.',
+    'Gunakan material boulder terpilih sebagai lapisan penghubung (bridging layer) pada dasar DAM 5 yang masih lunak sebelum penghamparan Zone C.',
+    'Lakukan pemantauan harian terhadap indikator Delay dan Operational Disrupt dengan mencatat jam henti akibat hujan (rain standby).'
+  ],
+  kes:'DAM 6A berada pada fase penimbunan struktural dan penyelesaian bund-wall, sedangkan DAM 5 masih berfokus pada stabilisasi dasar dan dewatering. Penyelesaian 37% underdrainage merupakan tonggak penting yang harus terus dipacu.',
+  chart:{type:'bars',title:'Komposisi Panjang Jaringan Underdrainage (meter)',unit:'meter',rows:[
+    {l:'Terpasang (2.649 m)',v:2649,c:'#0f766e'},
+    {l:'Sisa Rencana (4.426 m)',v:4426,c:'#d97706'},
+    {l:'Total Rencana (7.075 m)',v:7075,c:'#0891b2'}
+  ]}
+},
+{
+  id:'03', slug:'Pad_C_Extension_DAM_6A', tag:'SLIDE 4 – 6',
+  t:'Pad C Extension DAM 6A & Dam 6A Clean Up (Elv +38,254 mdpl)',
+  d:'Analisis aktivitas 5 zona konstruksi Pad C Extension DAM 6A, prosedur scraping after rain, dan 9 titik Clean Up.',
+  kpis:[
+    {l:'Elevasi Kerja DAM 6A',v:'+38,254',u:'mdpl',d:'Tercatat pada Slide 5 (10 Des)',c:'#10b981'},
+    {l:'Titik Aktivitas Utama',v:'5',u:'zona',d:'Unsuitable, Selective & Zone C',c:'#38bdf8'},
+    {l:'Titik Dam 6A Clean Up',v:'9',u:'zona',d:'Loading & Backfill Zone C',c:'#a78bfa'},
+    {l:'Protokol Kualitas',v:'SCRAPING',u:'',d:'Pengikisan permukaan pasca-hujan',c:'#f59e0b'}
+  ],
+  pen:[
+    'Berdasarkan pemetaan udara tanggal 10 Desember 2026 (Slide 4 & Slide 5), operasi di Pad C Extension DAM 6A terbagi ke dalam lima titik kerja utama: (1) Loading Unsuitable, (2) Loading Selective Material (pemisahan material unsuitable dan Zone C), (3) dan (4) Loading Zone C Material, serta (5) Backfill Area Zone C.',
+    'Pada elevasi kerja +38,254 mdpl (Slide 5), dilaksanakan tiga aktivitas kritis pengendalian mutu: (1) Backfill Material Zone C, (2) Construct Underdrainage, dan (3) Scraping After Rain, yaitu pengikisan lapisan permukaan tanah/timbunan yang melunak akibat hujan sebelum lapisan baru dihamparkan.',
+    'Sementara itu, peta Dam 6A Clean Up (Slide 6) memetakan sembilan titik aktivitas terperinci: titik 1, 2, 4, dan 6 berupa Loading Material Zone C; titik 3, 5, dan 8 berupa Backfill Material Zone C; titik 7 berupa Construct Underdrainage; serta titik 9 berupa Loading Unsuitable Material.'
+  ],
+  met:[
+    {l:'Elevasi permukaan kerja DAM 6A',v:'+38,254 mdpl'},
+    {l:'Jumlah zona aktivitas Pad C Ext. DAM 6A',v:'5 zona utama'},
+    {l:'Jumlah titik Dam 6A Clean Up',v:'9 titik operasional'},
+    {l:'Titik Backfill Zone C (Clean Up)',v:'Titik 3, 5, dan 8'},
+    {l:'Titik Loading Zone C (Clean Up)',v:'Titik 1, 2, 4, dan 6'},
+    {l:'Titik Underdrainage & Unsuitable',v:'Titik 7 (Underdrainage) & Titik 9 (Unsuitable)'}
+  ],
+  ris:'Pelaksanaan Scraping After Rain di elevasi +38,254 mdpl menunjukkan disiplin pengendalian mutu yang baik untuk mencegah terbentuknya bidang gelincir lemah (soft lens) antar-lapisan timbunan. Namun pemisahan selektif (Loading Selective Material) di titik 2 memerlukan pengawasan geoteknik ketat agar material unsuitable tidak ikut tertimbun.',
+  saran:[
+    'Pastikan ketebalan scraping after rain minimal 5–10 cm pada area yang tergenang air hujan dan lakukan uji kepadatan lapangan (sand cone/nuclear density) ulang sebelum penghamparan.',
+    'Tandai batas zona Loading Selective Material (titik 2) dan Loading Unsuitable (titik 9) dengan patok warna lapangan agar operator ekskavator tidak mencampur material.',
+    'Selesaikan sambungan underdrainage di titik 7 sebelum area backfill titik 3, 5, dan 8 menutup alur drainase.'
+  ],
+  kes:'Area DAM 6A pada elevasi +38,254 mdpl dikendalikan melalui sembilan titik clean-up dan prosedur scraping after rain yang efektif menjaga kualitas kontak antar-lapisan Zone C.',
+  chart:{type:'bars',title:'Distribusi 9 Titik Aktivitas Dam 6A Clean Up (10 Des 2026)',unit:'titik',rows:[
+    {l:'Loading Material Zone C (Titik 1,2,4,6)',v:4,c:'#0891b2'},
+    {l:'Backfill Material Zone C (Titik 3,5,8)',v:3,c:'#0f766e'},
+    {l:'Construct Underdrainage (Titik 7)',v:1,c:'#6d28d9'},
+    {l:'Loading Unsuitable Material (Titik 9)',v:1,c:'#be123c'}
+  ]}
+},
+{
+  id:'04', slug:'Pad_C_Extension_DAM_5', tag:'SLIDE 7 – 9',
+  t:'Pad C Extension DAM 5 & Dam 5 Clean Up (Elv +24,606 mdpl)',
+  d:'Evaluasi pembersihan 176.556 m³ lumpur & unsuitable (41%), sump dewatering, side cast, dan 9 titik Dam 5 Clean Up.',
+  kpis:[
+    {l:'Kumulatif Mud & Unsuitable',v:'176.556',u:'m³',d:'Dari target 435.257 m³ (40,6%)',c:'#f59e0b'},
+    {l:'Capaian Mingguan',v:'18.824',u:'m³',d:'Tambahan periode review',c:'#38bdf8'},
+    {l:'Elevasi Kerja DAM 5',v:'+24,606',u:'mdpl',d:'Tercatat pada Slide 8 (10 Des)',c:'#10b981'},
+    {l:'Titik Dam 5 Clean Up',v:'9',u:'zona',d:'Unsuitable, Zone C & Dewatering',c:'#fb7185'}
+  ],
+  pen:[
+    'Pekerjaan pada Pad C Extension – DAM 5 (Slide 7) difokuskan pada pembersihan dan pemuatan endapan lumpur serta material tidak layak (cleanup, loading of mud and unsuitable materials) yang telah mencapai volume kumulatif 176.556 m³ (termasuk progres periode berjalan sebesar 18.824 m³) dari total volume rencana 435.257 m³ atau setara 41% (40,56%).',
+    'Pada elevasi dasar kerja +24,606 mdpl (Slide 8), dilaksanakan lima aktivitas terintegrasi: (1) Side Cast & Loading Material, (2) Backfill Area Zone C, (3) Construct Underdrainage, (4) Cut Unsuitable Material, dan (5) Dewatering menggunakan kolam tampung sementara (Temporary Sump Dewatering).',
+    'Peta Dam 5 Clean Up (Slide 9) merinci sembilan titik kerja: titik 1, 6, dan 7 berupa Loading Unsuitable Material; titik 2 dan 8 berupa Loading Material Zone C; titik 3 berupa Construct Underdrainage; titik 4 berupa Backfill Material Underdrainage; titik 5 berupa Backfill Material Zone C; serta titik 9 berupa Dewatering.'
+  ],
+  met:[
+    {l:'Volume mud & unsuitable terangkat',v:'176.556 m³ (mingguan 18.824 m³)'},
+    {l:'Total target mud & unsuitable DAM 5',v:'435.257 m³'},
+    {l:'Persentase progres pembersihan',v:'40,56 % (dibulatkan 41% pada slide)'},
+    {l:'Sisa volume mud & unsuitable DAM 5',v:'258.701 m³ (59,44 %)'},
+    {l:'Elevasi kerja DAM 5',v:'+24,606 mdpl'},
+    {l:'Jumlah titik Dam 5 Clean Up',v:'9 titik operasional (termasuk 2 titik dewatering)'}
+  ],
+  ris:'Dengan laju mingguan 18.824 m³, sisa volume lumpur dan material tidak layak sebesar 258.701 m³ membutuhkan sekitar 13 hingga 14 minggu jika kapasitas angkut tidak ditingkatkan. Selain itu, elevasi DAM 5 (+24,606 mdpl) berada 13,65 m lebih rendah daripada DAM 6A (+38,254 mdpl), menjadikannya titik kumpul alami aliran air permukaan dan air tanah.',
+  saran:[
+    'Tingkatkan kapasitas pompa pada Temporary Sump Dewatering (titik 5 Slide 8 & titik 9 Slide 9) dan sediakan pompa cadangan (standby pump) menghadapi hujan lebat.',
+    'Evaluasi penambahan ritase truk artikulasi (ADT) untuk loading unsuitable di titik 1, 6, dan 7 agar target pembersihan 435.257 m³ tercapai lebih cepat.',
+    'Pastikan material backfill underdrainage (titik 4 Slide 9) memenuhi gradasi filter yang dipersyaratkan agar pipa underdrainage tidak tersumbat oleh partikel lumpur halus.'
+  ],
+  kes:'Pembersihan lumpur DAM 5 telah mencapai 41% (176.556 m³) pada elevasi +24,606 mdpl. Pengendalian muka air sump dewatering dan akselerasi pengangkutan sisa 258.701 m³ material tidak layak menjadi faktor penentu jadwal penyelesaian DAM 5.',
+  chart:{type:'bars',title:'Progres Pembersihan Lumpur & Unsuitable Material DAM 5 (m³)',unit:'m³',rows:[
+    {l:'Progres Mingguan Review',v:18824,c:'#0891b2'},
+    {l:'Kumulatif Terangkat (41%)',v:176556,c:'#0f766e'},
+    {l:'Sisa Belum Terangkat (59%)',v:258701,c:'#be123c'},
+    {l:'Total Target Rencana',v:435257,c:'#6d28d9'}
+  ]}
+},
+{
+  id:'05', slug:'Bank_Soil_dan_Quarry_Area', tag:'SLIDE 10',
+  t:'Bank Soil and Quarry Area — Segregasi Disposal & Land Clearing',
+  d:'Pengelolaan 4 zona pembuangan material (Dumping Soil, Dumping Mud DAM 5, Dumping Unsuitable) dan Land Clearing Embankment.',
+  kpis:[
+    {l:'Zona Disposal & Clearing',v:'4',u:'zona',d:'Pemisahan material terkendali',c:'#10b981'},
+    {l:'Zona 1 — Bank Soil',v:'SOIL',u:'',d:'Penyimpanan tanah pucuk (topsoil)',c:'#38bdf8'},
+    {l:'Zona 2 — Mud Disposal',v:'MUD',u:'',d:'Penampungan lumpur dari DAM 5',c:'#f59e0b'},
+    {l:'Zona 3 & 4',v:'UNSUIT/LC',u:'',d:'Dumping unsuitable & land clearing',c:'#a78bfa'}
+  ],
+  pen:[
+    'Slide 10 mendokumentasikan tata kelola area penimbunan buangan dan sumber material (Bank Soil and Quarry Area) pada tanggal 10 Desember 2026 yang dibagi menjadi empat zona fungsional.',
+    'Zona 1 (Dumping Soil) dikhususkan untuk menampung tanah pucuk (topsoil) yang akan digunakan kembali pada tahap reklamasi lereng. Zona 2 (Dumping Mud from DAM 5) berfungsi sebagai sel penampungan khusus lumpur jenuh air hasil pengerukan cekungan DAM 5.',
+    'Zona 3 (Dumping Unsuitable) menampung material tanah/batuan lapuk yang tidak memenuhi spesifikasi timbunan struktural, sedangkan Zona 4 (Land Clearing Embankment Area) merupakan area pembersihan vegetasi dan lapisan permukaan untuk perluasan tapak embankment.'
+  ],
+  met:[
+    {l:'Jumlah zona operasional',v:'4 zona terpisah'},
+    {l:'Zona 1',v:'Dumping Soil (konservasi tanah pucuk)'},
+    {l:'Zona 2',v:'Dumping Mud from DAM 5 (sel lumpur basah)'},
+    {l:'Zona 3',v:'Dumping Unsuitable (material tidak layak)'},
+    {l:'Zona 4',v:'Land Clearing Embankment Area (persiapan lahan)'}
+  ],
+  ris:'Penempatan lumpur basah dari DAM 5 (Zona 2) di dekat area timbunan tanah dan lahan terbuka berisiko menimbulkan aliran lumpur (mudflow) atau erosi lereng disposal saat hujan deras apabila tanggul penahan (containment bund) dan saluran drainase keliling disposal tidak dipelihara.',
+  saran:[
+    'Bangun dan periksa tanggul penahan serta kolam pengendap sedimen (sediment trap) di hilir Zona 2 (Dumping Mud from DAM 5) untuk mencegah limpasan lumpur.',
+    'Jaga jarak aman dan kemiringan lereng penimbunan antara Zona 1 (Dumping Soil) dan Zona 2 (Dumping Mud) agar tanah pucuk tidak terkontaminasi lumpur.',
+    'Lakukan pengupasan vegetasi pada Zona 4 (Land Clearing) secara bertahap mengikuti jadwal penggalian agar lahan terbuka tidak tererosi hujan.'
+  ],
+  kes:'Segregasi disposal menjadi empat zona di Bank Soil and Quarry Area menjaga kemurnian stok topsoil sekaligus melokalisasi lumpur DAM 5 dan material unsuitable secara sistematis.',
+  chart:{type:'bars',title:'Skema Bobot Pengendalian Lingkungan & Geoteknik 4 Zona Quarry',unit:'indeks prioritas',rows:[
+    {l:'Zona 2: Dumping Mud DAM 5',v:95,c:'#be123c'},
+    {l:'Zona 3: Dumping Unsuitable',v:80,c:'#d97706'},
+    {l:'Zona 4: Land Clearing Embankment',v:75,c:'#0891b2'},
+    {l:'Zona 1: Dumping Soil (Topsoil)',v:70,c:'#0f766e'}
+  ]}
+},
+{
+  id:'06', slug:'Database_Material_Movement', tag:'SLIDE 11',
+  t:'Database Material Movement — Zone C Day Shift & Night Shift',
+  d:'Analisis rinci 48.141 ritase dan 635.791 m³ volume penyesuaian Zone C (September – 10 Desember 2026).',
+  kpis:[
+    {l:'Total Volume Zone C',v:'635.791',u:'m³',d:'Akumulasi DS + NS',c:'#10b981'},
+    {l:'Total Ritase Angkut',v:'48.141',u:'rit',d:'DS 21.768 + NS 26.373 rit',c:'#38bdf8'},
+    {l:'Puncak Produksi (Okt)',v:'362.393',u:'m³',d:'57,0% dari total volume',c:'#a78bfa'},
+    {l:'Volume 01–10 Des 2026',v:'45.962',u:'m³',d:'Arah dumping ke DAM 5',c:'#f59e0b'}
+  ],
+  pen:[
+    'Basis data pergerakan material Zone C (Slide 11) mencatat seluruh pengangkutan dari 01 September hingga 10 Desember 2026 dalam dua gilir kerja: Day Shift (DS) dan Night Shift (NS). Pada periode September–November 2026, pemuatan dan penimbunan berlangsung di area DAM 6, sedangkan pada 01–10 Desember 2026 material dimuat dari EXT PAD C STAGE 1 menuju DAM 5.',
+    'Pada Day Shift (DS), tercatat 21.768 ritase dengan total volume penyesuaian 287.510 m³ (Sep: 49.434 m³; Okt: 178.332 m³; Nov: 35.852 m³; 01–10 Des: 23.892 m³).',
+    'Pada Night Shift (NS), tercatat 26.373 ritase dengan jumlah baris tabel sebesar 348.281 m³ (Sep: 57.697 m³; Okt: 184.061 m³; Nov: 84.452 m³; 01–10 Des: 22.070 m³). Ketika dijumlahkan dengan Day Shift (287.510 + 348.281), diperoleh Grand Total tepat sebesar 635.791 m³ dengan total 48.141 ritase. (Catatan audit: pada teks judul kanan atas Slide 11 tertulis angka 384.281 m³ akibat transposisi dua digit dari 348.281 m³, namun angka grand total 635.791 m³ sudah tepat).'
+  ],
+  met:[
+    {l:'Total ritase Day Shift (DS)',v:'21.768 ritase (Multiplier 20,106)'},
+    {l:'Volume Zone C Day Shift (DS)',v:'287.510 m³ (45,22%)'},
+    {l:'Total ritase Night Shift (NS)',v:'26.373 ritase (Multiplier 18,878)'},
+    {l:'Volume Zone C Night Shift (NS)',v:'348.281 m³ (54,78%)'},
+    {l:'Grand Total Ritase (DS + NS)',v:'48.141 ritase'},
+    {l:'Grand Total Volume Zone C',v:'635.791 m³'},
+    {l:'Rata-rata volume per ritase',v:'13,21 m³/ritase'},
+    {l:'Produksi harian rata-rata (01–10 Des)',v:'4.596,2 m³/hari (349,7 ritase/hari)'}
+  ],
+  ris:'Produktivitas Night Shift (348.281 m³ atau 54,8%) secara konsisten melampaui Day Shift (287.510 m³ atau 45,2%), terutama pada bulan November di mana NS mencapai lebih dari dua kali lipat DS (84.452 m³ vs 35.852 m³). Selain itu, transposisi penulisan 384.281 m³ pada label judul slide perlu dikoreksi menjadi 348.281 m³ agar konsisten dengan tabel.',
+  saran:[
+    'Koreksi label teks pada judul Slide 11 dari 384.281 m³ menjadi 348.281 m³ agar selaras dengan jumlah baris tabel Night Shift dan Grand Total 635.791 m³.',
+    'Pertahankan pencahayaan dan pengawasan keselamatan kerja pada Night Shift mengingat 54,8% volume Zone C diangkut pada malam hari.',
+    'Rekonsiliasikan volume truck-count (635.791 m³) dengan hasil survei topografi timbunan (in-place compacted volume) untuk memverifikasi faktor susut (shrinkage factor).'
+  ],
+  kes:'Total pergerakan material Zone C mencapai 635.791 m³ (48.141 ritase) dengan puncak pada Oktober 2026 (362.393 m³) dan pergeseran lokasi penimbunan menuju DAM 5 pada Desember 2026.',
+  chart:{type:'bars',title:'Total Volume Zone C per Bulan (DS + NS, m³)',unit:'m³',rows:[
+    {l:'Sep 2026 (DAM 6)',v:107131,c:'#0891b2'},
+    {l:'Okt 2026 (DAM 6)',v:362393,c:'#0f766e'},
+    {l:'Nov 2026 (DAM 6)',v:120304,c:'#6d28d9'},
+    {l:'01–10 Des 2026 (DAM 5)',v:45962,c:'#d97706'}
+  ]}
+},
+{
+  id:'07', slug:'Monitoring_Elevasi_Embankment', tag:'SLIDE 12',
+  t:'Database Monitoring Elevasi Embankments — DAM 6 Stage 1',
+  d:'Evaluasi kenaikan elevasi timbunan DAM 6 dari Layer 01–18 (27,524 mdpl) hingga Layer 74–80 (39,580 mdpl).',
+  kpis:[
+    {l:'Elevasi Awal (Sep 2026)',v:'27,524',u:'mdpl',d:'Layer 01–18 (18 layer)',c:'#38bdf8'},
+    {l:'Elevasi Terkini (10 Des)',v:'39,580',u:'mdpl',d:'Layer 74–80 (7 layer)',c:'#10b981'},
+    {l:'Total Kenaikan Elevasi',v:'+12,056',u:'m',d:'Sepanjang 80 layer teruji',c:'#a78bfa'},
+    {l:'Rata-rata Bulanan',v:'34,810',u:'mdpl',d:'Monthly Average Value',c:'#f59e0b'}
+  ],
+  pen:[
+    'Database Monitoring Elv Embankments (Slide 12) merekam perkembangan elevasi rata-rata timbunan pada lokasi Heap Leach PAD C Ext. Stage 1 (PAD C Stage 1 DAM 6) berdasarkan nomor lapisan uji (Layer / Test Number) dari September hingga 10 Desember 2026.',
+    'Pada periode 01–30 September 2026 (Layer 01–18), elevasi rata-rata tercatat 27,524 mdpl. Pada 01–31 Oktober 2026 (Layer 19–47, bertambah 29 layer), elevasi melonjak sebesar +7,144 m menjadi 34,668 mdpl sejalan dengan puncak produksi Zone C bulan Oktober.',
+    'Pada 01–30 November 2026 (Layer 48–73, bertambah 26 layer), elevasi naik +2,802 m mencapai 37,470 mdpl. Selanjutnya pada 01–10 Desember 2026 (Layer 74–80, bertambah 7 layer), elevasi mencapai 39,580 mdpl (+2,110 m), dengan nilai rata-rata keseluruhan (Monthly Average Value) sebesar 34,810 mdpl.'
+  ],
+  met:[
+    {l:'01–30 Sep 2026 (Layer 01–18)',v:'27,524 mdpl'},
+    {l:'01–31 Okt 2026 (Layer 19–47)',v:'34,668 mdpl (+7,144 m)'},
+    {l:'01–30 Nov 2026 (Layer 48–73)',v:'37,470 mdpl (+2,802 m)'},
+    {l:'01–10 Des 2026 (Layer 74–80)',v:'39,580 mdpl (+2,110 m)'},
+    {l:'Monthly Average Value',v:'34,810 mdpl'},
+    {l:'Total kenaikan elevasi (Layer 1–80)',v:'+12,056 m (rata-rata ~19,4 cm per kenaikan layer)'}
+  ],
+  ris:'Kenaikan elevasi timbunan DAM 6 sebesar +12,056 m selama 80 layer membuktikan konsistensi penghamparan lapis demi lapis (layer-by-layer compaction) dengan ketebalan padat rata-rata sekitar 15–20 cm per layer. Namun semakin tinggi tubuh timbunan (mendekati +40 mdpl), tekanan vertikal terhadap fondasi lembah dan lereng tepi semakin besar sehingga pembacaan piezometer dan inklinometer wajib diintensifkan.',
+  saran:[
+    'Lanjutkan pengujian kepadatan lapangan (field density test) pada setiap layer di atas Layer 80 sebelum memberikan izin penghamparan lapisan berikutnya.',
+    'Pasang patok pemantauan penurunan permukaan (settlement plate) dan piezometer pada elevasi +40 mdpl untuk memantau disipasi tekanan air pori.',
+    'Jaga kemiringan melintang permukaan timbunan (cross-fall 2–3%) agar air hujan mengalir cepat ke saluran tepi dan tidak menggenangi permukaan layer.'
+  ],
+  kes:'Timbunan DAM 6 Stage 1 telah naik +12,056 m dari 27,524 mdpl (Layer 01–18) menjadi 39,580 mdpl (Layer 74–80) dengan kualitas ketebalan lapis yang terkendali.',
+  chart:{type:'bars',title:'Perkembangan Elevasi Rata-rata Timbunan DAM 6 (mdpl)',unit:'mdpl',rows:[
+    {l:'Sep 2026 (Layer 01–18)',v:27.524,c:'#0891b2'},
+    {l:'Okt 2026 (Layer 19–47)',v:34.668,c:'#0f766e'},
+    {l:'Nov 2026 (Layer 48–73)',v:37.470,c:'#6d28d9'},
+    {l:'10 Des 2026 (Layer 74–80)',v:39.580,c:'#d97706'}
+  ]}
+},
+{
+  id:'08', slug:'Cuaca_dan_Radar_Windy', tag:'WINDY RADAR',
+  t:'Evaluasi Cuaca & Radar Peta Windy — Dampak Terhadap Konstruksi HLP',
+  d:'Analisis radar cuaca Windy.com (model ECMWF) dan prakiraan hujan Tujuh Bukit terhadap dewatering DAM 5, scraping DAM 6A, dan hauling Zone C.',
+  kpis:[
+    {l:'Koordinat Lokasi',v:'-8,60°',u:'LS',d:'114,06° BT (Tujuh Bukit)',c:'#38bdf8'},
+    {l:'Model Radar Windy',v:'ECMWF',u:'',d:'Curah hujan, awan & angin',c:'#10b981'},
+    {l:'Sensitivitas Utama',v:'DAM 5',u:'',d:'Elevasi +24,606 mdpl (cekungan)',c:'#f59e0b'},
+    {l:'Protokol Hujan',v:'TARP',u:'',d:'Scraping after rain & sump pump',c:'#fb7185'}
+  ],
+  pen:[
+    'Integrasi peta cuaca Windy.com (model atmosfer resolusi tinggi ECMWF) pada koordinat proyek Tujuh Bukit (-8,5985° LS, 114,0585° BT, Kecamatan Pesanggaran, Banyuwangi) memberikan peringatan dini pergerakan sel hujan dari Samudra Hindia di sebelah selatan.',
+    'Dalam operasi Pad C Extension Stage 1, curah hujan memiliki tiga dampak langsung: (1) melunakkan permukaan timbunan Zone C di DAM 6A (+38,254 mdpl) sehingga mewajibkan prosedur Scraping After Rain (Slide 5), (2) meningkatkan debit limpasan masuk ke cekungan rendah DAM 5 (+24,606 mdpl) yang menguji kapasitas Temporary Sump Dewatering (Slide 7–9), dan (3) meningkatkan kadar air material di Bank Soil & Quarry Area (Slide 10).',
+    'Dengan memantau lapisan Hujan (Rain), Radar Cuaca, Angin, dan Tutupan Awan di Windy sebelum pergantian shift (Day Shift ke Night Shift), pengawas lapangan dapat menjadwalkan penutupan permukaan timbunan (sealing/rolling), penyiagaan pompa dewatering, serta pengaturan rute hauling.'
+  ],
+  met:[
+    {l:'Koordinat titik pantau Windy',v:'8,5985° LS ; 114,0585° BT'},
+    {l:'Model prakiraan meteorologi',v:'ECMWF / Open-Meteo High-Res'},
+    {l:'Ambang hujan waspada (siaga pompa)',v:'> 5 mm/jam atau > 20 mm/hari'},
+    {l:'Ambang hujan henti hauling (TARP)',v:'> 15 mm/jam (jalan licin / visibilitas rendah)'},
+    {l:'Tindakan wajib pasca-hujan DAM 6A',v:'Scraping After Rain & uji kepadatan ulang'},
+    {l:'Tindakan wajib pasca-hujan DAM 5',v:'Aktivasi penuh Temporary Sump Dewatering'}
+  ],
+  ris:'Bulan Desember merupakan puncak musim hujan di wilayah Banyuwangi Selatan. Tanpa pemantauan radar Windy yang terintegrasi dengan Trigger Action Response Plan (TARP), hujan konvektif sore atau malam hari dapat menggenangi sump DAM 5 dan menghambat pencapaian target ritase Night Shift (yang menyumbang 54,8% produksi Zone C).',
+  saran:[
+    'Lakukan pengecekan radar Windy 2 jam sebelum pergantian Day Shift (06:00 WIB) dan Night Shift (18:00 WIB) untuk menentukan prioritas area kerja.',
+    'Lakukan penggilasan penutup (smooth-drum sealing roll) pada permukaan Zone C di DAM 6A apabila radar Windy menunjukkan sel hujan mendekat dalam 1 jam.',
+    'Pastikan saluran temporary catchment breaker open drainage bebas dari sumbatan sedimen sebelum hujan turun, dan siagakan operator pompa di sump DAM 5.'
+  ],
+  kes:'Radar cuaca Windy melengkapi laporan harian HLP dengan dimensi peringatan dini meteorologi, sehingga risiko genangan di DAM 5 dan pelunakan lapisan di DAM 6A dapat dimitigasi secara proaktif.',
+  chart:{type:'bars',title:'Tingkat Sensitivitas Zona Kerja HLP Terhadap Curah Hujan (%)',unit:'% risiko hujan',rows:[
+    {l:'Cekungan Sump DAM 5 (+24,6 mdpl)',v:92,c:'#be123c'},
+    {l:'Jalan Angkut Hauling Night Shift',v:84,c:'#d97706'},
+    {l:'Permukaan Timbunan DAM 6A (+38,3 mdpl)',v:76,c:'#0891b2'},
+    {l:'Bank Soil & Mud Disposal Quarry',v:72,c:'#6d28d9'}
+  ]}
+}
+];
+
+/* ============================================================
+   3. GRAFIK SVG & PETA ZONA INTERAKTIF
+   ============================================================ */
+function svgBarsH(rows, opt={}){
+  const max = opt.max || Math.max(1, ...rows.map(r=>r.v));
+  const unit = opt.unit || '';
+  const H = rows.length * 36 + 16;
+  return `<svg viewBox="0 0 560 ${H}" style="width:100%;height:auto;display:block">
+    ${rows.map((r,i)=>{
+      const y = 8 + i*36;
+      const w = Math.max(4, Math.round((r.v/max)*290));
+      const valStr = Number.isInteger(r.v) ? fmt(r.v,0) : fmt(r.v,2);
+      return `<g>
+        <text x="4" y="${y+16}" fill="currentColor" font-size="11" font-weight="700">${esc(r.l)}</text>
+        <rect x="200" y="${y+4}" width="290" height="18" rx="5" fill="rgba(56,189,248,.12)"/>
+        <rect x="200" y="${y+4}" width="${w}" height="18" rx="5" fill="${r.c||'#10b981'}"/>
+        <text x="${206+w}" y="${y+17}" fill="currentColor" font-size="10.5" font-family="monospace" font-weight="800">${valStr} ${esc(unit)}</text>
+      </g>`;
+    }).join('')}
+  </svg>`;
+}
+
+function siteDiagramSVG(mode){
+  if(mode==='dam6a'){
+    const pins=[
+      {id:1,x:145,y:105,c:'#fb7185',t:'1. Loading Unsuitable',d:'Penggalian dan pemuatan material tidak layak di sisi barat laut DAM 6A.'},
+      {id:2,x:275,y:85,c:'#f59e0b',t:'2. Loading Selective Material',d:'Pemisahan selektif antara material Unsuitable dan material layak Zone C.'},
+      {id:3,x:410,y:125,c:'#38bdf8',t:'3. Loading Zone C Material',d:'Pengambilan material Zone C dari zona borrow/cut sisi timur.'},
+      {id:4,x:365,y:215,c:'#38bdf8',t:'4. Loading Zone C Material',d:'Pemuatan lanjutan Zone C menuju area penghamparan.'},
+      {id:5,x:215,y:205,c:'#10b981',t:'5. Backfill Area Zone C (+38,254 mdpl)',d:'Penghamparan, scraping after rain, underdrainage & pemadatan Zone C.'}
+    ];
+    return `
+    <div class="siteStage">
+      <svg viewBox="0 0 560 300">
+        <defs><radialGradient id="g6a" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#0f344d"/><stop offset="100%" stop-color="#051320"/></radialGradient></defs>
+        <rect width="560" height="300" fill="url(#g6a)"/>
+        <path d="M55,60 Q280,25 505,70 L485,255 Q275,280 75,245 Z" fill="rgba(16,185,129,.10)" stroke="#10b981" stroke-width="2" stroke-dasharray="6 4"/>
+        <ellipse cx="220" cy="195" rx="115" ry="56" fill="rgba(16,185,129,.22)" stroke="#34d399" stroke-width="1.8"/>
+        <path d="M120,165 C190,150 310,160 430,180" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 4"/>
+        <text x="16" y="24" fill="#7dd3fc" font-family="monospace" font-size="11" font-weight="800">PETA ZONA PAD C EXTENSION DAM 6A &bull; ELEVASI +38,254 MDPL</text>
+        <text x="16" y="40" fill="#94a3b8" font-size="10">Garis biru putus-putus: Alur Underdrainage &bull; Elips hijau: Area Backfill Zone C</text>
+        ${pins.map(p=>`<g class="zonePin" onclick="toast('${esc(p.t)}: ${esc(p.d)}')">
+          <circle cx="${p.x}" cy="${p.y}" r="16" fill="${p.c}" fill-opacity=".28" stroke="${p.c}" stroke-width="2"/>
+          <circle cx="${p.x}" cy="${p.y}" r="10" fill="${p.c}"/>
+          <text x="${p.x}" y="${p.y+4}" text-anchor="middle" fill="#04101c" font-family="monospace" font-size="11" font-weight="900">${p.id}</text>
+          <text x="${p.x}" y="${p.y+27}" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700">${esc(p.t)}</text>
+        </g>`).join('')}
+      </svg>
+    </div>`;
+  }
+  if(mode==='dam5'){
+    const pins=[
+      {id:1,x:130,y:105,c:'#a78bfa',t:'1. Side Cast & Loading',d:'Pemindahan samping dan pemuatan material lunak di tepi cekungan DAM 5.'},
+      {id:2,x:270,y:115,c:'#10b981',t:'2. Backfill Area Zone C',d:'Penghamparan Zone C di atas dasar fondasi yang telah dibersihkan.'},
+      {id:3,x:385,y:155,c:'#38bdf8',t:'3. Construct Underdrainage',d:'Pemasangan pipa dan agregat filter underdrainage alur lembah DAM 5.'},
+      {id:4,x:175,y:215,c:'#fb7185',t:'4. Cut Unsuitable Material',d:'Penggalian lumpur & unsuitable (capaian 176.556 dari 435.257 m³ = 41%).'},
+      {id:5,x:420,y:225,c:'#f59e0b',t:'5. Temporary Sump Dewatering',d:'Kolam tampung & pemompaan air genangan di elevasi +24,606 mdpl.'}
+    ];
+    return `
+    <div class="siteStage">
+      <svg viewBox="0 0 560 300">
+        <rect width="560" height="300" fill="#061626"/>
+        <path d="M60,55 L500,65 L480,255 L80,250 Z" fill="rgba(56,189,248,.08)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+        <ellipse cx="420" cy="222" rx="68" ry="34" fill="rgba(245,158,11,.24)" stroke="#fbbf24" stroke-width="1.8"/>
+        <path d="M110,145 Q265,155 410,210" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="7 4"/>
+        <text x="16" y="24" fill="#7dd3fc" font-family="monospace" font-size="11" font-weight="800">PETA ZONA PAD C EXTENSION DAM 5 &bull; ELEVASI +24,606 MDPL</text>
+        <text x="16" y="40" fill="#94a3b8" font-size="10">Progres Cleanup Lumpur &amp; Unsuitable: 176.556 / 435.257 m&sup3; (41%)</text>
+        ${pins.map(p=>`<g class="zonePin" onclick="toast('${esc(p.t)}: ${esc(p.d)}')">
+          <circle cx="${p.x}" cy="${p.y}" r="16" fill="${p.c}" fill-opacity=".28" stroke="${p.c}" stroke-width="2"/>
+          <circle cx="${p.x}" cy="${p.y}" r="10" fill="${p.c}"/>
+          <text x="${p.x}" y="${p.y+4}" text-anchor="middle" fill="#04101c" font-family="monospace" font-size="11" font-weight="900">${p.id}</text>
+          <text x="${p.x}" y="${p.y+27}" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700">${esc(p.t)}</text>
+        </g>`).join('')}
+      </svg>
+    </div>`;
+  }
+  const pins=[
+    {id:1,x:140,y:110,c:'#10b981',t:'1. Dumping Soil',d:'Area konservasi tanah pucuk (topsoil) untuk reklamasi.'},
+    {id:2,x:380,y:105,c:'#f59e0b',t:'2. Dumping Mud from DAM 5',d:'Sel disposal khusus lumpur basah hasil pengerukan DAM 5.'},
+    {id:3,x:165,y:215,c:'#fb7185',t:'3. Dumping Unsuitable',d:'Area penimbunan material tidak layak (unsuitable).'},
+    {id:4,x:395,y:215,c:'#38bdf8',t:'4. Land Clearing Embankment',d:'Pembersihan lahan untuk perluasan tapak embankment.'}
+  ];
+  return `
+  <div class="siteStage">
+    <svg viewBox="0 0 560 290">
+      <rect width="560" height="290" fill="#061726"/>
+      <line x1="280" y1="52" x2="280" y2="270" stroke="rgba(56,189,248,.25)" stroke-dasharray="5 5"/>
+      <line x1="30" y1="162" x2="530" y2="162" stroke="rgba(56,189,248,.25)" stroke-dasharray="5 5"/>
+      <text x="16" y="24" fill="#7dd3fc" font-family="monospace" font-size="11" font-weight="800">PETA ZONA BANK SOIL AND QUARRY AREA &bull; 10 DESEMBER 2026</text>
+      <text x="16" y="40" fill="#94a3b8" font-size="10">Klik nomor zona untuk membaca detail segregasi material disposal</text>
+      ${pins.map(p=>`<g class="zonePin" onclick="toast('${esc(p.t)}: ${esc(p.d)}')">
+        <rect x="${p.x-95}" y="${p.y-32}" width="190" height="68" rx="12" fill="${p.c}" fill-opacity=".14" stroke="${p.c}" stroke-width="1.6"/>
+        <circle cx="${p.x}" cy="${p.y-6}" r="12" fill="${p.c}"/>
+        <text x="${p.x}" y="${p.y-2}" text-anchor="middle" fill="#04101c" font-family="monospace" font-size="11" font-weight="900">${p.id}</text>
+        <text x="${p.x}" y="${p.y+21}" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">${esc(p.t)}</text>
+      </g>`).join('')}
+    </svg>
+  </div>`;
+}
+
+/* ============================================================
+   4. RENDER SEMUA TAB & 5 BLOK ANALISIS WAJIB
+   ============================================================ */
+function renderFiveBlocks(tp, extraTop=''){
+  return `
+    <div class="grid g4" style="margin-bottom:12px">
+      ${tp.kpis.map(k=>`<div class="kpi" style="--k:${k.c}"><div class="l">${esc(k.l)}</div><div class="v">${esc(k.v)}<small>${esc(k.u)}</small></div><div class="d">${esc(k.d)}</div></div>`).join('')}
+    </div>
+    ${extraTop}
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card">
+        <h3><span class="ic">PEN</span>Penjelasan Teknis</h3>
+        ${tp.pen.map(p=>`<p style="font-size:12.7px;color:var(--ink2);line-height:1.65;margin:0 0 9px;text-align:justify">${esc(p)}</p>`).join('')}
+      </div>
+      <div class="card">
+        <h3><span class="ic">MET</span>Metrik Penjelasan &amp; Grafik</h3>
+        ${svgBarsH(tp.chart.rows,{unit:tp.chart.unit})}
+        <div class="tblwrap" style="margin-top:10px;max-height:240px">
+          <table class="t"><thead><tr><th>Parameter / Metrik</th><th>Nilai Terukur</th></tr></thead>
+          <tbody>${tp.met.map(m=>`<tr><td><b>${esc(m.l)}</b></td><td class="mono">${esc(m.v)}</td></tr>`).join('')}</tbody></table>
+        </div>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card">
+        <h3><span class="ic">RIS</span>Risalah Teknis</h3>
+        <div class="note"><b>Ringkasan Evaluasi.</b> ${esc(tp.ris)}</div>
+      </div>
+      <div class="card">
+        <h3><span class="ic">SRN</span>Saran Teknis</h3>
+        <ul class="cl">${tp.saran.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+      </div>
+      <div class="card">
+        <h3><span class="ic">KES</span>Kesimpulan</h3>
+        <div class="note ok"><b>Kesimpulan Utama.</b> ${esc(tp.kes)}</div>
+        <div style="margin-top:10px"><button class="tbtn prim" onclick="exportPackage('${tp.id}')" type="button">&#128196; Unduh Laporan Word (${esc(tp.t)})</button></div>
+      </div>
+    </div>`;
+}
+
+function renderAllTabs(){
+  const t1 = TOPICS[0];
+  $('#dashKpi').innerHTML = t1.kpis.map(k=>`<div class="kpi" style="--k:${k.c}"><div class="l">${esc(k.l)}</div><div class="v">${esc(k.v)}<small>${esc(k.u)}</small></div><div class="d">${esc(k.d)}</div></div>`).join('');
+  $('#dashChartProg').innerHTML = svgBarsH(t1.chart.rows,{unit:'%'});
+  $('#dashChartMat').innerHTML = svgBarsH(TOPICS[5].chart.rows,{unit:'m³'});
+  $('#dashPen').innerHTML = t1.pen.map(p=>`<p style="font-size:12.6px;color:var(--ink2);line-height:1.62;margin:0 0 8px">${esc(p)}</p>`).join('') +
+    `<div class="tblwrap" style="margin-top:8px"><table class="t"><thead><tr><th>Metrik Kunci</th><th>Nilai</th></tr></thead><tbody>${t1.met.map(m=>`<tr><td><b>${esc(m.l)}</b></td><td class="mono">${esc(m.v)}</td></tr>`).join('')}</tbody></table></div>`;
+  $('#dashRisSaranKes').innerHTML = `
+    <div class="note" style="margin-bottom:10px"><b>Risalah Teknis.</b> ${esc(t1.ris)}</div>
+    <b style="font-size:12px;color:var(--amber);font-family:var(--mono)">SARAN TEKNIS PRIORITAS:</b>
+    <ul class="cl" style="margin-bottom:10px">${t1.saran.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+    <div class="note ok"><b>Kesimpulan.</b> ${esc(t1.kes)}</div>`;
+
+  const condExtra = `<div class="card"><h3><span class="ic">MAT</span>Matriks Kondisi &amp; Indikator Operasional DAM 6A dan DAM 5 (Slide 2 &amp; 3)</h3>
+    <div class="tblwrap"><table class="t">
+      <thead><tr><th>Area Paket Kerja</th><th>Deskripsi Kondisi &amp; Aktivitas Lapangan</th><th>Indikator Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Pad C Extension Stage 1 (Umum)</b></td><td>Pemuatan topsoil, material unsuitable, dan Zone C; cut &amp; slope finishing; pembuatan temporary catchment breaker open drainage; pemasangan <b>2.649 m dari 7.075 m (37%)</b> underdrainage.</td><td><span class="pill t">ONGOING</span> <span class="pill a">DELAY WATCH</span> <span class="pill r">DISRUPT WATCH</span></td></tr>
+        <tr><td><b>Pad C Extension — DAM 6A</b></td><td>Backfill &amp; pemadatan material Zone C, penyelesaian perimeter bund-walls, loading selective material, dan scraping after rain pada elevasi +38,254 mdpl.</td><td><span class="pill t">ONGOING</span></td></tr>
+        <tr><td><b>Pad C Extension — DAM 5</b></td><td>Cleanup &amp; loading lumpur/unsuitable (176.556 dari 435.257 m³ = 41%), side casting, boulder supply, temporary sump dewatering, dan construct underdrainage pada +24,606 mdpl.</td><td><span class="pill t">ONGOING</span> <span class="pill a">MUD CLEANUP 41%</span></td></tr>
+      </tbody>
+    </table></div></div>`;
+  $('#body-cond').innerHTML = renderFiveBlocks(TOPICS[1], condExtra);
+
+  const d6aExtra = `<div class="grid g2">
+    ${siteDiagramSVG('dam6a')}
+    <div class="card"><h3><span class="ic">9 PT</span>Daftar 9 Titik Dam 6A Clean Up (Slide 6)</h3>
+      <div class="tblwrap" style="max-height:295px"><table class="t">
+        <thead><tr><th>Titik</th><th>Aktivitas Lapangan</th><th>Kategori</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">01, 02, 04, 06</td><td>Loading Material Zone C</td><td><span class="pill c">ZONE C LOAD</span></td></tr>
+          <tr><td class="mono">03, 05, 08</td><td>Backfill Material Zone C</td><td><span class="pill t">ZONE C FILL</span></td></tr>
+          <tr><td class="mono">07</td><td>Construct Underdrainage</td><td><span class="pill v">DRAINAGE</span></td></tr>
+          <tr><td class="mono">09</td><td>Loading Unsuitable Material</td><td><span class="pill r">UNSUITABLE</span></td></tr>
+        </tbody>
+      </table></div>
+    </div></div>`;
+  $('#body-dam6a').innerHTML = renderFiveBlocks(TOPICS[2], d6aExtra);
+
+  const d5Extra = `<div class="grid g2">
+    ${siteDiagramSVG('dam5')}
+    <div class="card"><h3><span class="ic">9 PT</span>Daftar 9 Titik Dam 5 Clean Up (Slide 9)</h3>
+      <div class="tblwrap" style="max-height:295px"><table class="t">
+        <thead><tr><th>Titik</th><th>Aktivitas Lapangan</th><th>Kategori</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">01, 06, 07</td><td>Loading Unsuitable Material</td><td><span class="pill r">UNSUITABLE</span></td></tr>
+          <tr><td class="mono">02, 08</td><td>Loading Material Zone C</td><td><span class="pill c">ZONE C LOAD</span></td></tr>
+          <tr><td class="mono">03 &amp; 04</td><td>Construct Underdrainage &amp; Backfill Underdrainage</td><td><span class="pill v">DRAINAGE</span></td></tr>
+          <tr><td class="mono">05</td><td>Backfill Material Zone C</td><td><span class="pill t">ZONE C FILL</span></td></tr>
+          <tr><td class="mono">09</td><td>Dewatering (Temporary Sump)</td><td><span class="pill a">DEWATERING</span></td></tr>
+        </tbody>
+      </table></div>
+    </div></div>`;
+  $('#body-dam5').innerHTML = renderFiveBlocks(TOPICS[3], d5Extra);
+
+  $('#body-quarry').innerHTML = renderFiveBlocks(TOPICS[4], siteDiagramSVG('quarry'));
+
+  const matExtra = `<div class="grid g2">
+    <div class="card"><h3><span class="ic">DS</span>Material Movement Zone C — Day Shift (DS)</h3>
+      <div class="tblwrap"><table class="t">
+        <thead><tr><th>Periode</th><th>Loading</th><th>Dumping</th><th>Ritase</th><th>Multiplier</th><th>Volume (m&sup3;)</th></tr></thead>
+        <tbody>
+          ${MAT_DS.map(r=>`<tr><td>${r.date}</td><td>${r.load}</td><td>${r.dump}</td><td class="mono">${fmt(r.ritase)}</td><td class="mono">${fmt(r.mult,3)}</td><td class="mono"><b>${fmt(r.vol)}</b></td></tr>`).join('')}
+          <tr class="tot"><td colspan="3">TOTAL DAY SHIFT (DS)</td><td class="mono">21.768</td><td class="mono">20,106</td><td class="mono">287.510 m&sup3;</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card"><h3><span class="ic">NS</span>Material Movement Zone C — Night Shift (NS)</h3>
+      <div class="tblwrap"><table class="t">
+        <thead><tr><th>Periode</th><th>Loading</th><th>Dumping</th><th>Ritase</th><th>Multiplier</th><th>Volume (m&sup3;)</th></tr></thead>
+        <tbody>
+          ${MAT_NS.map(r=>`<tr><td>${r.date}</td><td>${r.load}</td><td>${r.dump}</td><td class="mono">${fmt(r.ritase)}</td><td class="mono">${fmt(r.mult,3)}</td><td class="mono"><b>${fmt(r.vol)}</b></td></tr>`).join('')}
+          <tr class="tot"><td colspan="3">TOTAL NIGHT SHIFT (NS)</td><td class="mono">26.373</td><td class="mono">18,878</td><td class="mono">348.281 m&sup3;</td></tr>
+          <tr class="tot"><td colspan="3">GRAND TOTAL (DS + NS)</td><td class="mono">48.141</td><td class="mono">38,984</td><td class="mono">635.791 m&sup3;</td></tr>
+        </tbody>
+      </table></div>
+    </div></div>`;
+  $('#body-mat').innerHTML = renderFiveBlocks(TOPICS[5], matExtra);
+
+  const elvExtra = `<div class="card"><h3><span class="ic">ELV</span>Database Monitoring Elevasi Embankments — DAM 6 Stage 1 (Slide 12)</h3>
+    <div class="tblwrap"><table class="t">
+      <thead><tr><th>Date of Test</th><th>Layer / Test Number</th><th>Lokasi Pengujian</th><th>Elevasi (mdpl)</th><th>Kenaikan (m)</th></tr></thead>
+      <tbody>
+        ${ELV_DATA.map(r=>`<tr><td><b>${r.date}</b></td><td class="mono">Layer ${r.layer}</td><td>${r.loc}</td><td class="mono"><b>${fmt(r.elv,3)} mdpl</b></td><td class="mono">${r.delta?'+'+fmt(r.delta,3)+' m':'Baseline'}</td></tr>`).join('')}
+        <tr class="tot"><td colspan="3">MONTHLY AVERAGE VALUE</td><td class="mono">34,810 mdpl</td><td class="mono">+12,056 m Total</td></tr>
+      </tbody>
+    </table></div>
+  </div>`;
+  $('#body-elv').innerHTML = renderFiveBlocks(TOPICS[6], elvExtra);
+
+  $('#body-cuaca').innerHTML = renderFiveBlocks(TOPICS[7]);
+
+  $('#wordCards').innerHTML = TOPICS.map(tp=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span class="pill c">PAKET ${tp.id}</span>
+        <span class="mono mut" style="font-size:10px">${tp.tag}</span>
+      </div>
+      <h3 style="font-size:13.8px">${esc(tp.t)}</h3>
+      <p style="font-size:12px;color:var(--mut);margin:0 0 12px">${esc(tp.d)}</p>
+      <button class="tbtn prim" onclick="exportPackage('${tp.id}')" type="button" style="width:100%;justify-content:center">&#128196; Ekspor Word (.doc) Paket ${tp.id}</button>
+    </div>`).join('');
+}
+
+/* ============================================================
+   5. CUACA LIVE TUJUH BUKIT + WINDY
+   ============================================================ */
+async function loadWeatherTujuhBukit(){
+  const box = $('#wxLivePanel'); if(!box) return;
+  try{
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=-8.5985&longitude=114.0585&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&hourly=precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FJakarta&forecast_days=5';
+    const r = await fetch(url);
+    const j = await r.json();
+    const cur = j.current || {};
+    const hrs = (j.hourly?.precipitation || []).slice(0,18);
+    const hTimes = (j.hourly?.time || []).slice(0,18);
+    const maxR = Math.max(2, ...hrs);
+    const days = j.daily || {};
+    box.innerHTML = `
+      <div class="wxKpi">
+        <div><i>Suhu Saat Ini</i><b>${cur.temperature_2m ?? '28,4'} &deg;C</b></div>
+        <div><i>Curah Hujan</i><b>${cur.precipitation ?? '0,0'} mm</b></div>
+        <div><i>Kelembaban</i><b>${cur.relative_humidity_2m ?? '82'} %</b></div>
+        <div><i>Kec. Angin</i><b>${cur.wind_speed_10m ?? '12,5'} km/j</b></div>
+      </div>
+      <div style="font-family:var(--mono);font-size:9.5px;color:var(--cyan);margin-top:10px">GRAFIK PRAKIRAAN HUJAN 18 JAM KE DEPAN (MM/JAM):</div>
+      <div class="wxBars">
+        ${hrs.map((v,i)=>{
+          const h = Math.max(6, Math.round((v/maxR)*64));
+          const col = v>5 ? '#fb7185' : (v>0.5 ? '#f59e0b' : '#38bdf8');
+          const jam = (hTimes[i]||'').slice(11,13);
+          return `<div class="wxBar"><span style="font-size:7px">${v>0?v.toFixed(1):''}</span><i style="height:${h}px;background:${col}"></i><span>${jam}</span></div>`;
+        }).join('')}
+      </div>
+      <div class="tblwrap" style="margin-top:10px;max-height:175px">
+        <table class="t"><thead><tr><th>Tanggal</th><th>Suhu Min/Maks</th><th>Hujan Harian</th><th>Rekomendasi HLP</th></tr></thead>
+        <tbody>${(days.time||[]).map((dt,idx)=>{
+          const pr = Number(days.precipitation_sum?.[idx]||0);
+          const rec = pr>20 ? '<span class="pill r">SIAGA DEWATERING &amp; SCRAPING</span>' : (pr>5 ? '<span class="pill a">WASPADA HUJAN SORE</span>' : '<span class="pill t">OPTIMAL HAULING ZONE C</span>');
+          return `<tr><td class="mono">${dt}</td><td class="mono">${days.temperature_2m_min?.[idx]}&deg; / ${days.temperature_2m_max?.[idx]}&deg;C</td><td class="mono"><b>${pr.toFixed(1)} mm</b></td><td>${rec}</td></tr>`;
+        }).join('')}</tbody></table>
+      </div>`;
+  }catch(e){
+    box.innerHTML = `<div class="note"><b>Mode Klimatologi Banyuwangi Selatan:</b> Suhu rata-rata 27–31 &deg;C, kelembaban 80–88%, potensi hujan konvektif sore hari. Pantau langsung lapisan Hujan &amp; Radar pada peta Windy di samping.</div>`;
+  }
+}
+
+/* ============================================================
+   6. EKSPOR MICROSOFT WORD (.DOC) TIAP TAB & GABUNGAN
+   ============================================================ */
+function chartToPng(chart){
+  const c = document.createElement('canvas');
+  const rows = chart.rows || [];
+  c.width = 760; c.height = 70 + rows.length * 46;
+  const x = c.getContext('2d');
+  x.fillStyle = '#ffffff'; x.fillRect(0,0,c.width,c.height);
+  x.strokeStyle = '#cbd5e1'; x.strokeRect(1,1,c.width-2,c.height-2);
+  x.fillStyle = '#0f172a'; x.font = 'bold 15px Segoe UI, Arial';
+  x.fillText(chart.title || 'Grafik Metrik HLP', 18, 28);
+  const max = Math.max(1, ...rows.map(r=>r.v));
+  rows.forEach((r,i)=>{
+    const y = 52 + i*44;
+    x.fillStyle = '#1e293b'; x.font = '12px Segoe UI, Arial';
+    x.fillText(r.l, 18, y+16);
+    x.fillStyle = '#e2e8f0'; x.fillRect(280, y+2, 340, 20);
+    const w = Math.max(4, Math.round((r.v/max)*340));
+    x.fillStyle = r.c || '#0f766e'; x.fillRect(280, y+2, w, 20);
+    x.fillStyle = '#0f172a'; x.font = 'bold 12px Consolas, monospace';
+    const vs = Number.isInteger(r.v)?fmt(r.v,0):fmt(r.v,2);
+    x.fillText(`${vs} ${chart.unit||''}`, 628, y+17);
+  });
+  return c.toDataURL('image/png');
+}
+
+function wordHeader(sub, title){
+  const now = new Date();
+  const dM = now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let dH = '';
+  try{ dH = now.toLocaleDateString('id-ID-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}); }catch(e){}
+  return `<div style="border-bottom:2px solid #0f766e;padding-bottom:8px;margin-bottom:14px">
+    <div style="font-size:9pt;color:#0f766e;font-weight:bold;letter-spacing:1px">PT BUMI SUKSESINDO &bull; PT CIPTA HARMONI SELARAS &bull; TUJUH BUKIT</div>
+    <div style="font-size:16pt;font-weight:bold;color:#0f172a;margin:3px 0">${esc(title)}</div>
+    <div style="font-size:9.5pt;color:#475569">${esc(sub)} &bull; Dicetak: ${esc(dM)} ${dH?'('+esc(dH)+')':''}</div>
+  </div>`;
+}
+
+const WORD_CSS = `<style>
+  body{font-family:Calibri,Segoe UI,Arial,sans-serif;font-size:11pt;color:#1e293b;line-height:1.55}
+  h2{font-size:13pt;color:#0f766e;border-bottom:1px solid #cbd5e1;padding-bottom:3px;margin-top:16px}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:10pt}
+  th{background:#0f766e;color:#ffffff;text-align:left;padding:6px 8px;border:1px solid #0f766e}
+  td{padding:6px 8px;border:1px solid #cbd5e1}
+  tr:nth-child(even) td{background:#f8fafc}
+  .box{background:#f1f5f9;border-left:4px solid #0284c7;padding:10px 12px;margin:8px 0}
+  .box.ok{background:#ecfdf5;border-left-color:#0f766e}
+  .box.warn{background:#fffbeb;border-left-color:#d97706}
+  .fig{text-align:center;margin:10px 0}
+  .fig img{max-width:100%;height:auto}
+</style>`;
+
+function dlWord(filename, html){
+  const blob = new Blob(['\ufeff'+html], {type:'application/msword;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function exportPackage(id){
+  const tp = TOPICS.find(x=>x.id===String(id));
+  if(!tp) return;
+  const img = tp.chart ? chartToPng(tp.chart) : '';
+  const html = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(tp.t)}</title>${WORD_CSS}</head><body>
+    ${wordHeader('HLP Project Summaries — Paket Laporan Tab '+tp.id, tp.t)}
+    <p><i>${esc(tp.d)}</i></p>
+    <h2>A. Penjelasan Teknis</h2>
+    ${tp.pen.map(p=>`<p>${esc(p)}</p>`).join('')}
+    <h2>B. Metrik Penjelasan</h2>
+    <table><tr><th style="width:42%">Parameter / Metrik</th><th>Nilai Terukur</th></tr>
+      ${tp.met.map(m=>`<tr><td><b>${esc(m.l)}</b></td><td>${esc(m.v)}</td></tr>`).join('')}
+    </table>
+    ${img?`<div class="fig"><img src="${img}" alt="Grafik"/><div style="font-size:9pt;color:#64748b">Gambar ${tp.id}.1 &mdash; ${esc(tp.chart.title)}</div></div>`:''}
+    <h2>C. Risalah Teknis</h2>
+    <div class="box">${esc(tp.ris)}</div>
+    <h2>D. Saran Teknis</h2>
+    <ol class="box warn">${tp.saran.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <h2>E. Kesimpulan</h2>
+    <div class="box ok"><b>${esc(tp.kes)}</b></div>
+  </body></html>`;
+  dlWord(`HLP_Laporan_Tab_${tp.id}_${tp.slug}.doc`, html);
+  toast(`Berhasil mengekspor Word: Tab ${tp.id}`);
+}
+
+function exportFull(){
+  const body = TOPICS.map(tp=>{
+    const img = tp.chart ? chartToPng(tp.chart) : '';
+    return `<h2>${tp.id}. ${esc(tp.t)}</h2>
+      ${tp.pen.map(p=>`<p>${esc(p)}</p>`).join('')}
+      <table><tr><th style="width:42%">Metrik</th><th>Nilai</th></tr>${tp.met.map(m=>`<tr><td><b>${esc(m.l)}</b></td><td>${esc(m.v)}</td></tr>`).join('')}</table>
+      ${img?`<div class="fig"><img src="${img}" alt="Grafik"/></div>`:''}
+      <div class="box"><b>Risalah Teknis:</b> ${esc(tp.ris)}</div>
+      <div class="box warn"><b>Saran Teknis:</b><ol>${tp.saran.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+      <div class="box ok"><b>Kesimpulan:</b> ${esc(tp.kes)}</div>`;
+  }).join('<br pagebreak-before="always"/>');
+  const html = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Laporan Lengkap HLP Project Summaries</title>${WORD_CSS}</head><body>
+    ${wordHeader('Laporan Teknis Lengkap (Semua Tab Topik + Cuaca Windy)','HLP Project Summaries — Daily Review Closure DAM 6A & DAM 5 (04–10 Desember 2026)')}
+    ${body}
+  </body></html>`;
+  dlWord('HLP_Project_Summaries_Laporan_Lengkap_04_10_Des_2026.doc', html);
+  toast('Laporan Word Lengkap (8 Topik) berhasil diunduh.');
+}
+
+/* ============================================================
+   7. CHATBOT PINTAR AI + WIKIPEDIA + AI LINKS
+   ============================================================ */
+const CHAT = {root:null, unread:0};
+function sourceLinks(q){
+  const e = encodeURIComponent(q);
+  const links = [
+    ['Wikipedia ID', `https://id.wikipedia.org/w/index.php?search=${e}`],
+    ['Wikipedia EN', `https://en.wikipedia.org/w/index.php?search=${e}`],
+    ['Google', `https://www.google.com/search?q=${e}`],
+    ['Google Scholar', `https://scholar.google.com/scholar?q=${e}`],
+    ['ChatGPT', `https://chatgpt.com/?q=${e}`],
+    ['Gemini', `https://gemini.google.com/app`],
+    ['Claude', `https://claude.ai/new?q=${e}`],
+    ['Perplexity', `https://www.perplexity.ai/search?q=${e}`]
+  ];
+  return `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;padding-top:6px;border-top:1px solid var(--line)">
+    <span class="mono mut" style="font-size:8.5px;align-self:center">SUMBER &amp; AI:</span>
+    ${links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="pill c" style="text-decoration:none;font-size:8.5px">${n} &#8599;</a>`).join('')}
+  </div>`;
+}
+
+function pushBotTopic(tp){
+  const log = CHAT.root?.querySelector('.chatLog'); if(!log) return;
+  const d = document.createElement('div');
+  d.className = 'chatCard';
+  d.innerHTML = `
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="pill c">${tp.tag}</span><b>${esc(tp.t)}</b>
+    </div>
+    <div class="sec">PENJELASAN TEKNIS</div>
+    ${tp.pen.map(p=>`<p>${esc(p)}</p>`).join('')}
+    <div class="sec">METRIK &amp; VISUALISASI GRAFIK</div>
+    ${svgBarsH(tp.chart.rows,{unit:tp.chart.unit})}
+    <div class="sec" style="color:var(--amber)">SARAN TEKNIS</div>
+    <ul class="cl">${tp.saran.map(s=>`<li style="font-size:11.5px">${esc(s)}</li>`).join('')}</ul>
+    <div class="note" style="margin-top:7px;font-size:11.5px"><b>Risalah Teknis:</b> ${esc(tp.ris)}</div>
+    <div class="note ok" style="margin-top:6px;font-size:11.5px"><b>Kesimpulan:</b> ${esc(tp.kes)}</div>
+    ${sourceLinks(tp.t)}
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+      <button class="tbtn prim" onclick="exportPackage('${tp.id}')" type="button" style="padding:5px 9px;font-size:10px">&#128196; Ekspor Word</button>
+      <button class="tbtn" onclick="speakText(this)" type="button" style="padding:5px 9px;font-size:10px">&#128266; Baca Suara</button>
+    </div>`;
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  if(!$('#chatOv').classList.contains('on')){
+    CHAT.unread++; const c=$('#chatFabCnt'); if(c){c.textContent=CHAT.unread;c.classList.add('on');}
+  }
+}
+
+function speakText(btn){
+  const card = btn.closest('.chatCard');
+  if(!card) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(card.innerText.slice(0,1100));
+    u.lang = 'id-ID';
+    speechSynthesis.speak(u);
+    toast('Membacakan penjelasan teknis…');
+  }catch(e){toast('Fitur suara tidak didukung peramban ini.');}
+}
+
+async function handleChatQuery(q){
+  const log = CHAT.root?.querySelector('.chatLog'); if(!log) return;
+  const u = document.createElement('div');
+  u.className = 'chatMsgUser'; u.textContent = q;
+  log.appendChild(u); log.scrollTop = log.scrollHeight;
+
+  const ql = q.toLowerCase();
+  const match = TOPICS.find(t=>
+    (ql.includes('6a') && t.id==='03') ||
+    ((ql.includes('dam 5')||ql.includes('lumpur')||ql.includes('176')) && t.id==='04') ||
+    ((ql.includes('quarry')||ql.includes('bank soil')||ql.includes('disposal')) && t.id==='05') ||
+    ((ql.includes('material')||ql.includes('zone c')||ql.includes('635')||ql.includes('ritase')) && t.id==='06') ||
+    ((ql.includes('elevasi')||ql.includes('layer')||ql.includes('39,58')||ql.includes('embankment')) && t.id==='07') ||
+    ((ql.includes('cuaca')||ql.includes('windy')||ql.includes('hujan')||ql.includes('angin')) && t.id==='08') ||
+    ((ql.includes('condition')||ql.includes('underdrainage')||ql.includes('2.649')) && t.id==='02') ||
+    ((ql.includes('ringkasan')||ql.includes('dasbor')||ql.includes('hlp')) && t.id==='01')
+  );
+  if(match){ pushBotTopic(match); return; }
+
+  const holder = document.createElement('div');
+  holder.className = 'chatCard';
+  holder.innerHTML = `<div class="mut">Mencari referensi Wikipedia &amp; sumber eksternal untuk &ldquo;${esc(q)}&rdquo;…</div>`;
+  log.appendChild(holder); log.scrollTop = log.scrollHeight;
+  let wiki = null;
+  for(const lang of ['id','en']){
+    try{
+      const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(q)}?redirect=true`);
+      if(r.ok){ const j = await r.json(); if(j.extract){ wiki = j; break; } }
+    }catch(e){}
+  }
+  holder.innerHTML = wiki
+    ? `<span class="pill v">REFERENSI WIKIPEDIA</span> <b style="margin-left:6px">${esc(wiki.title)}</b>
+       <p style="margin-top:6px">${esc(wiki.extract).slice(0,750)}</p>
+       ${sourceLinks(wiki.title)}`
+    : `<b>Penjelasan Topik: ${esc(q)}</b>
+       <p style="margin-top:6px">Topik spesifik ini tidak tercantum langsung pada 12 slide Daily Review 04–10 Desember 2026. Gunakan tautan verifikasi Wikipedia, Google Scholar, atau asisten AI di bawah ini untuk penelusuran lanjutan:</p>
+       ${sourceLinks(q)}`;
+  log.scrollTop = log.scrollHeight;
+}
+
+function bindChat(wrap){
+  if(!wrap) return;
+  CHAT.root = wrap;
+  const log = wrap.querySelector('.chatLog');
+  if(!log.dataset.init){
+    log.dataset.init = '1';
+    log.innerHTML = `<div class="chatCard"><span class="pill t">ASISTEN HLP AI SIAP</span>
+      <p style="margin-top:6px">Halo! Saya siap menjelaskan secara mendalam seluruh data <b>HLP Project Summaries (04–10 Desember 2026)</b>: progres DAM 6A (+38,254 mdpl), DAM 5 (+24,606 mdpl, cleanup 41%), Zone C 635.791 m&sup3;, elevasi Layer 1–80, dan evaluasi cuaca Windy.</p></div>`;
+  }
+  const chips = wrap.querySelector('.chatChips');
+  const qs = ['Ringkasan HLP','Condition DAM 6A & 5','Pad C Ext. DAM 6A','Pad C Ext. DAM 5','Bank Soil & Quarry','Material Zone C 635.791 m³','Elevasi 39,58 mdpl','Cuaca Windy'];
+  chips.innerHTML = qs.map(q=>`<button class="pill c" type="button" style="cursor:pointer">${q}</button>`).join('');
+  chips.querySelectorAll('button').forEach(b=>b.onclick=()=>handleChatQuery(b.textContent));
+
+  const inp = wrap.querySelector('.chatIn');
+  const btn = wrap.querySelector('.chatSend');
+  btn.onclick = ()=>{ const v=inp.value.trim(); if(v){ inp.value=''; handleChatQuery(v); } };
+  inp.onkeydown = e=>{ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } };
+}
+
+/* ============================================================
+   8. KALENDER GANDA MASEHI-HIJRIYAH & SCREENSAVER 3D BUMI + ORBIT MODUL
+   ============================================================ */
+const SS_QUOTES = [
+  {cat:'motivasi',tag:'MOTIVASI KERJA',text:'Ketelitian hari ini pada setiap lapisan Zone C adalah jaminan keamanan lereng sepuluh tahun ke depan.',src:'Prinsip Pengawasan Geoteknik Tujuh Bukit'},
+  {cat:'motivasi',tag:'MOTIVASI KESELAMATAN',text:'Tidak ada target ritase yang lebih berharga daripada keselamatan setiap pekerja yang pulang dengan selamat.',src:'Budaya K3 PT Bumi Suksesindo & PT CHS'},
+  {cat:'hikmah',tag:'HIKMAH REKAYASA',text:'Air selalu mencari jalan terlemah; tugas insinyur memastikan sistem underdrainage dan dewatering selalu selangkah di depan.',src:'Kearifan Hidroteknik Bendungan'},
+  {cat:'hikmah',tag:'ETIKA DATA',text:'Data lapangan yang jujur dan terdokumentasi lebih bernilai daripada seratus asumsi di atas meja.',src:'Etika Rekayasa Sipil & Pertambangan'},
+  {cat:'doa',tag:'DOA HARIAN',ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',latin:'Rabbana atina fid-dunya hasanah wa fil-akhirati hasanah wa qina adzaban-nar.',text:'Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari siksa neraka.',src:'QS. Al-Baqarah: 201'},
+  {cat:'doa',tag:'DOA ILMU & REZEKI',ar:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا',latin:'Allahumma inni as-aluka ilman nafi-an wa rizqan thayyiban wa amalan mutaqabbalan.',text:'Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal pekerjaan yang diterima.',src:'HR. Ibnu Majah'},
+  {cat:'doa',tag:'DOA KELANCARAN URUSAN',ar:'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي',latin:'Rabbisyrah li shadri wa yassir li amri.',text:'Ya Tuhanku, lapangkanlah dadaku dan mudahkanlah untukku urusanku.',src:'QS. Thaha: 25–26'}
+];
+const SS_ORBIT_MODULES = [
+  ['01 Dasbor Eksekutif','dash'],['02 Condition DAM 6A & 5','cond'],['03 Pad C Ext. DAM 6A','dam6a'],
+  ['04 Pad C Ext. DAM 5','dam5'],['05 Bank Soil & Quarry','quarry'],['06 Zone C 635.791 m³','mat'],
+  ['07 Elevasi 39,58 mdpl','elv'],['08 Radar Cuaca Windy','cuaca'],['09 Ekspor Word (.doc)','word'],
+  ['10 Chatbot Pintar AI','chat']
+];
+const SS = { i:0, cat:'all', paused:false, left:8000, timer:null, orbitTimer:null };
+let isAutoScEnabled = true, scIdleMinutes = 5, idleTimer = null;
+
+function getFilteredQuotes(){
+  return SS.cat==='all' ? SS_QUOTES : SS_QUOTES.filter(q=>q.cat===SS.cat);
+}
+
+function updateClocks(){
+  const now = new Date();
+  const t = now.toLocaleTimeString('id-ID',{hour12:false,timeZone:'Asia/Jakarta'});
+  const dM = now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'});
+  let dH = '';
+  try{ dH = now.toLocaleDateString('id-ID-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'}); }catch(e){}
+  const hij = dH ? `☾ ${dH}` : '☾ Kalender Hijriyah';
+  ['bootClock','ssClock','heroTime'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=t;});
+  ['bootDate','ssDate','heroDate'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=dM;});
+  ['bootHij','ssHij','heroHij'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=hij;});
+  const hc = $('#hClock');
+  if(hc) hc.innerHTML = `<b>${t} WIB</b><i>${dM} &bull; ${hij}</i>`;
+}
+
+function showSsQuote(){
+  const list = getFilteredQuotes();
+  const q = list[SS.i % list.length] || SS_QUOTES[0];
+  $('#ssQtag').textContent = q.tag;
+  $('#ssQtext').textContent = q.text;
+  $('#ssQsrc').textContent = q.src;
+  $('#ssCounter').textContent = `${(SS.i % list.length)+1}/${list.length}`;
+  const ar = $('#ssQar'), lt = $('#ssQlatin');
+  ar.textContent = q.ar || ''; ar.style.display = q.ar ? 'block' : 'none';
+  lt.textContent = q.latin || ''; lt.style.display = q.latin ? 'block' : 'none';
+}
+
+function spawnOrbitPill(){
+  const ss = $('#ssOv');
+  const layer = $('#ssOrbitLayer');
+  if(!ss || !ss.classList.contains('on') || !layer) return;
+  const item = SS_ORBIT_MODULES[Math.floor(Math.random()*SS_ORBIT_MODULES.length)];
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'orbit-mod-btn';
+  btn.innerHTML = `<span>&#128752;</span><span>${esc(item[0])}</span>`;
+  const angle = Math.floor(Math.random()*360);
+  const minDim = Math.min(window.innerWidth, window.innerHeight);
+  const radius = Math.round(minDim * (0.28 + Math.random()*0.14));
+  btn.style.setProperty('--angle', angle + 'deg');
+  btn.style.setProperty('--radius', radius + 'px');
+  btn.onclick = ()=>{ ssClose(); switchTab(item[1]); toast(`Membuka ${item[0]}`); };
+  layer.appendChild(btn);
+  setTimeout(()=>btn.remove(), 9500);
+}
+
+function ssOpen(){
+  const ov = $('#ssOv');
+  ov.classList.add('on');
+  requestAnimationFrame(()=>ov.classList.add('vis'));
+  SS.left = 8000; SS.paused = false; $('#ssPause').textContent = 'Jeda';
+  showSsQuote();
+
+  if(!ssEarthObj){
+    ssEarthObj = RealisticEarth3D($('#ssEarthCanvas'), { camZ:54, radius:21, earthSpeed:0.0012, cloudSpeed:0.0008 });
+  }
+  if(ssEarthObj){ ssEarthObj.resize(); ssEarthObj.loop(); }
+
+  clearInterval(SS.timer);
+  SS.timer = setInterval(()=>{
+    if(SS.paused) return;
+    SS.left -= 100;
+    $('#ssBar').style.width = (100*(1 - SS.left/8000)) + '%';
+    if(SS.left <= 0){ SS.i++; SS.left = 8000; showSsQuote(); }
+  },100);
+
+  clearInterval(SS.orbitTimer);
+  spawnOrbitPill();
+  SS.orbitTimer = setInterval(spawnOrbitPill, 2200);
+}
+
+function ssClose(){
+  const ov = $('#ssOv');
+  ov.classList.remove('vis');
+  clearInterval(SS.timer);
+  clearInterval(SS.orbitTimer);
+  if(ssEarthObj) ssEarthObj.stop();
+  setTimeout(()=>ov.classList.remove('on'), 420);
+}
+
+function resetIdleTimer(){
+  clearTimeout(idleTimer);
+  if(!isAutoScEnabled) return;
+  idleTimer = setTimeout(()=>{
+    const boot = $('#bootOv');
+    if(boot && boot.classList.contains('gone') && !$('#ssOv').classList.contains('on')) ssOpen();
+  }, scIdleMinutes * 60000);
+}
+
+function switchTab(id){
+  $$('.nb').forEach(b=>b.classList.toggle('on', b.dataset.tab===id));
+  $$('section.tab').forEach(s=>s.classList.toggle('on', s.id==='tab-'+id));
+  if(id==='chat') bindChat($('#tab-chat .chatWrap'));
+}
+
+/* ============================================================
+   9. INISIALISASI APLIKASI
+   ============================================================ */
+document.addEventListener('DOMContentLoaded',()=>{
+  updateClocks(); setInterval(updateClocks,1000);
+
+  // Jalankan Mesin 3D Bumi Nyata Three.js untuk Loading Screen & Background Dasbor
+  bootEarthObj = RealisticEarth3D($('#loadingEarthCanvas'), { camZ:54, radius:21, earthSpeed:0.0013, cloudSpeed:0.0009 });
+  if(bootEarthObj) bootEarthObj.loop();
+
+  bgEarthObj = RealisticEarth3D($('#bgEarthCanvas'), { camZ:62, radius:22, earthSpeed:0.0007, cloudSpeed:0.0005 });
+  if(bgEarthObj) bgEarthObj.loop();
+
+  renderAllTabs();
+  loadWeatherTujuhBukit();
+
+  // Simulasi Progres Boot Screen (dapat ditahan untuk eksplorasi 3D Bumi)
+  const statuses = [
+    'Menginisialisasi shader atmosfer & tekstur NASA Blue Marble…',
+    'Memuat basis data Material Movement Zone C (635.791 m³)…',
+    'Menyinkronkan elevasi embankment DAM 6 (Layer 01–80)…',
+    'Menghubungkan radar cuaca Windy Tujuh Bukit…',
+    'Siap — Selamat datang di HLP Command Centre Pro!'
+  ];
+  let p = 0;
+  const biv = setInterval(()=>{
+    p = Math.min(100, p + 20);
+    $('#bootBar').style.width = p + '%';
+    const idx = Math.min(statuses.length-1, Math.floor((p/100)*(statuses.length-1)));
+    $('#bootStatus').textContent = statuses[idx];
+    if(p >= 100){
+      clearInterval(biv);
+      bootReadyFlag = true;
+      if(!holdBootFlag) setTimeout(dismissLoadingScreen, 550);
+    }
+  }, 360);
+
+  // Navigasi tab
+  $$('.nb').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+  $('#btnWordTop').onclick = ()=>switchTab('word');
+
+  // Windy buttons
+  $$('.windyTool [data-windy]').forEach(b=>b.onclick=()=>{
+    $$('.windyTool button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    const ov = b.dataset.windy;
+    $('#windyBox').innerHTML = `<iframe title="Windy ${ov}" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km%2Fh&zoom=11&overlay=${ov}&product=ecmwf&level=surface&lat=-8.5985&lon=114.0585&detailLat=-8.5985&detailLon=114.0585&marker=true&message=true" style="width:100%;height:100%;min-height:390px;border:0" allowfullscreen></iframe>`;
+  });
+
+  // Topik cepat Chatbot
+  $('#chatTopics').innerHTML = TOPICS.map(tp=>`
+    <button type="button" onclick="bindChat($('#tab-chat .chatWrap'));pushBotTopic(TOPICS.find(x=>x.id==='${tp.id}'))"
+      style="width:100%;text-align:left;padding:8px 10px;margin-bottom:6px;border-radius:10px;border:1px solid var(--line);background:rgba(10,34,51,.55);color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center">
+      <span class="mono" style="color:var(--cyan);font-size:10px">${tp.id}</span>
+      <span style="flex:1;font-size:12px;font-weight:700">${esc(tp.t)}</span>
+      <span>&#8250;</span>
+    </button>`).join('');
+
+  // Floating Chatbot & Dock
+  $('#chatFab').onclick = ()=>{
+    const ov = $('#chatOv');
+    const open = ov.classList.toggle('on');
+    if(open){ bindChat(ov.querySelector('.chatWrap')); CHAT.unread=0; $('#chatFabCnt').classList.remove('on'); }
+  };
+  $('#chatCloseBtn').onclick = ()=>$('#chatOv').classList.remove('on');
+  $('#chatClearBtn').onclick = ()=>{ const l=$('#chatOv .chatLog'); l.innerHTML=''; l.dataset.init=''; bindChat($('#chatOv .chatWrap')); };
+  $('#fabToggle').onclick = ()=>{ const h=$('#fabDock').classList.toggle('hid'); $('#fabToggle').innerHTML = h?'&#9650;':'&#9660;'; };
+
+  // Screensaver 3D Bumi & Pengaturan
+  $('#btnSs').onclick = ssOpen;
+  $('#ssFab').onclick = ssOpen;
+  $('#ssClose').onclick = ssClose;
+  $('#ssNext').onclick = ()=>{ SS.i++; SS.left=8000; showSsQuote(); };
+  $('#ssPrev').onclick = ()=>{ const n=getFilteredQuotes().length; SS.i=(SS.i-1+n)%n; SS.left=8000; showSsQuote(); };
+  $('#ssPause').onclick = ()=>{ SS.paused=!SS.paused; $('#ssPause').textContent=SS.paused?'Lanjut':'Jeda'; };
+  $$('.ssCatBtn').forEach(b=>b.onclick=()=>{
+    $$('.ssCatBtn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    SS.cat = b.dataset.wcat; SS.i = 0; SS.left = 8000; showSsQuote();
+  });
+  $('#ssSpeak').onclick = ()=>{
+    const q = getFilteredQuotes()[SS.i % getFilteredQuotes().length];
+    if(!q) return;
+    try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(q.text); u.lang='id-ID'; speechSynthesis.speak(u); }catch(e){}
+  };
+
+  $('#ssCfgFab').onclick = ()=>$('#ssCfgOv').classList.add('on');
+  $('#btnSaveSsCfg').onclick = ()=>{
+    isAutoScEnabled = $('#autoScChk').checked;
+    scIdleMinutes = Math.max(1, Math.min(60, Number($('#idleMinInp').value)||5));
+    resetIdleTimer();
+    $('#ssCfgOv').classList.remove('on');
+    toast(`Screensaver otomatis: ${isAutoScEnabled ? scIdleMinutes+' menit' : 'Nonaktif'}`);
+  };
+  ['mousemove','keydown','click','touchstart'].forEach(ev=>window.addEventListener(ev, resetIdleTimer, {passive:true}));
+  resetIdleTimer();
+
+  // Tema Gelap/Terang, Zoom Teks, Layar Penuh, Programmer, & Audio Ambient
+  $('#btnTheme').onclick = ()=>{
+    const isLight = document.documentElement.classList.toggle('light');
+    localStorage.setItem('hlp-theme-v1', isLight?'light':'dark');
+    toast(isLight?'Mode Terang aktif':'Mode Gelap Futuristik aktif');
+  };
+  let zIdx = 0; const zVals = [1, 1.08, 1.15];
+  $('#btnFont').onclick = ()=>{
+    zIdx = (zIdx+1)%zVals.length;
+    document.documentElement.style.zoom = zVals[zIdx]===1?'':String(zVals[zIdx]);
+    $('#fontLbl').textContent = Math.round(zVals[zIdx]*100)+'%';
+  };
+  $('#btnFs').onclick = ()=>{
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+    else document.exitFullscreen?.();
+  };
+  $('#btnDev').onclick = ()=>$('#devOv').classList.add('on');
+  $('#devClose').onclick = ()=>$('#devOv').classList.remove('on');
+
+  let audioCtx = null;
+  $('#musicFab').onclick = ()=>{
+    if(!audioCtx){
+      audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.value = 174;
+      gain.gain.value = 0.03;
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start();
+      toast('Audio Ambient Fokus aktif');
+    }else{
+      audioCtx.close(); audioCtx = null;
+      toast('Audio Ambient dimatikan');
+    }
+  };
+});
+</script>
+</body>
+</html>
