@@ -1550,19 +1550,93 @@ body.mpMiniOn #mpDock.floating{bottom:calc(clamp(16px,3.4vw,28px) + 152px + 96px
 html.light #fabDock #musicFab .lbl { color: #0369a1 !important; }
 html.light #fabDock #musicFab.playing .lbl { color: #be123c !important; }
 
-/* Position compact Mini Player cleanly beside #fabDock without overlap */
+/* Mini Player tetap (tidak bisa digeser) tepat di atas tombol melayang ikon Screensaver (#ssFab) */
 #mpMini {
-  right: 78px !important;
-  bottom: 20px !important;
-  z-index: 8520 !important;
-  width: min(300px, calc(100vw - 102px)) !important;
+  position: fixed !important;
+  right: 16px !important;
+  bottom: 306px !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  z-index: 8530 !important;
+  width: min(300px, calc(100vw - 32px)) !important;
+  cursor: default !important;
+}
+#mpMini button, #mpMini a, #mpMini input {
+  cursor: pointer !important;
 }
 @media(max-width:520px){
   #mpMini {
-    right: 70px !important;
-    bottom: 16px !important;
-    width: calc(100vw - 84px) !important;
+    right: 12px !important;
+    bottom: 298px !important;
+    width: calc(100vw - 24px) !important;
   }
+}
+
+/* Tombol melayang Run Analisis & Reset digeser ke atas di samping tombol Play (#musicFab) */
+.slFabDock {
+  position: fixed !important;
+  right: 80px !important;
+  bottom: 108px !important;
+  top: auto !important;
+  left: auto !important;
+  z-index: 8480 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  padding: 6px !important;
+  border-radius: 14px !important;
+}
+.slFabDock .fabBtn {
+  min-width: 0 !important;
+  padding: 8px 11px !important;
+  white-space: nowrap !important;
+}
+#slRunHud.fixed {
+  right: 80px !important;
+  bottom: 196px !important;
+  left: auto !important;
+  z-index: 8485 !important;
+}
+@media(max-width:1080px){
+  .slFabDock {
+    right: 76px !important;
+    bottom: 120px !important;
+    padding: 5px !important;
+    gap: 5px !important;
+  }
+  .slFabDock .fabBtn {
+    padding: 8px 10px !important;
+  }
+  #slRunHud.fixed {
+    right: 76px !important;
+    bottom: 192px !important;
+  }
+}
+@media(max-width:520px){
+  .slFabDock {
+    right: 74px !important;
+    bottom: 118px !important;
+  }
+  #slRunHud.fixed {
+    right: 74px !important;
+    bottom: 190px !important;
+  }
+}
+
+
+/* Tampilkan tombol melayang Run Analisis & Reset HANYA pada tab Stabilitas & Heap Leach (#tab-sl.on) */
+#slRunFab, #slRunFab.fixed {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  animation: none !important;
+}
+body:not(.slTabActive) .slFabDock,
+body:not(.slTabActive) #slRunHud.fixed {
+  display: none !important;
 }
 
 /* Keep HLP Chatbot usable above Music Overlay when open */
@@ -2436,31 +2510,8 @@ function RealisticEarth3D(container, opts = {}){
   });
   scene.add(new THREE.Mesh(new THREE.SphereGeometry(radius * 1.085, 64, 64), atmosMat));
 
-  // Marker 3D Tujuh Bukit (-8.5985 LS, 114.0585 BT) & Lokasi Referensi
-  const markers = opts.markers || [{ lat:-8.5985, lon:114.0585, color:0xfacc15 }];
+  // Marker titik lokasi kuning-biru dinonaktifkan
   const pulseRings = [];
-  markers.forEach(mk => {
-    const lat = mk.lat * Math.PI/180, lon = mk.lon * Math.PI/180, rr = radius * 1.022;
-    const px = -rr * Math.cos(lat) * Math.cos(lon);
-    const py =  rr * Math.sin(lat);
-    const pz =  rr * Math.cos(lat) * Math.sin(lon);
-
-    const dot = new THREE.Mesh(
-      new THREE.SphereGeometry(radius * 0.024, 16, 16),
-      new THREE.MeshBasicMaterial({ color: mk.color || 0xfacc15 })
-    );
-    dot.position.set(px, py, pz);
-    earthGroup.add(dot);
-
-    const ring = new THREE.Mesh(
-      new THREE.RingGeometry(radius * 0.032, radius * 0.048, 28),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent:true, opacity:0.85 })
-    );
-    ring.position.set(px * 1.003, py * 1.003, pz * 1.003);
-    ring.lookAt(0,0,0);
-    earthGroup.add(ring);
-    pulseRings.push(ring);
-  });
 
   // Orientasi awal menghadap Nusantara / Jawa Timur (Tujuh Bukit)
   const initRotX = opts.initRotX !== undefined ? opts.initRotX : -0.14;
@@ -8834,6 +8885,26 @@ window.MP=MP; window.openMusic=openMusic; window.closeMusic=closeMusic;
 window.mpLyrics={ set:lyrSetText, go:lyrGo, prog:lyrProgress, state:function(){ return LYR } };
 document.addEventListener('DOMContentLoaded',function(){ initMusic() });
 if(document.readyState!=='loading') initMusic();
+})();
+</script>
+
+<script id="mp_mini_reset_js">try{localStorage.removeItem("hlp_mp_mini_pos_v1");}catch(e){}</script>
+<script id="sl_fab_vis_js">
+(function(){
+  function syncSlFab(){
+    var t = document.getElementById('tab-sl');
+    document.body.classList.toggle('slTabActive', !!(t && t.classList.contains('on')));
+  }
+  function boot(){
+    syncSlFab();
+    var t = document.getElementById('tab-sl');
+    if(t && typeof MutationObserver === 'function'){
+      new MutationObserver(syncSlFab).observe(t, { attributes: true, attributeFilter: ['class'] });
+    }
+    document.addEventListener('click', function(){ setTimeout(syncSlFab, 20); }, true);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>
